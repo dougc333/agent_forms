@@ -1,0 +1,57 @@
+[
+  {
+    "policy": "pi_0",
+    "name": "Naive 1-Shot (opening message only)",
+    "mean_f1": 0.0674,
+    "exact_match": 0.0,
+    "guardian_ok": 0.6667,
+    "validation_ok": 0.0,
+    "approved": 0.0,
+    "avg_turns": 0.0,
+    "accepted": true
+  },
+  {
+    "policy": "pi_1",
+    "name": "+ Follow-Up Questions for Missing Fields",
+    "mean_f1": 0.8188,
+    "exact_match": 0.0,
+    "guardian_ok": 0.6667,
+    "validation_ok": 0.0833,
+    "approved": 0.0,
+    "avg_turns": 2.0,
+    "accepted": true
+  },
+  {
+    "policy": "pi_2",
+    "name": "+ Conditional Age < 18 Guardian Branch",
+    "mean_f1": 0.8776,
+    "exact_match": 0.0833,
+    "guardian_ok": 1.0,
+    "validation_ok": 0.0833,
+    "approved": 0.0,
+    "avg_turns": 3.33,
+    "accepted": true
+  },
+  {
+    "policy": "pi_3",
+    "name": "+ Validators + Repair Turn + Approve Gate",
+    "mean_f1": 0.9866,
+    "exact_match": 0.75,
+    "guardian_ok": 1.0,
+    "validation_ok": 1.0,
+    "approved": 1.0,
+    "avg_turns": 5.25,
+    "accepted": true
+  },
+  {
+    "policy": "pi_4",
+    "name": "+ Guardian Phone Country-Code Validator (Fixes Minors)",
+    "mean_f1": 0.9964,
+    "exact_match": 0.9167,
+    "guardian_ok": 1.0,
+    "validation_ok": 1.0,
+    "approved": 1.0,
+    "avg_turns": 5.25,
+    "accepted": true
+  }
+]

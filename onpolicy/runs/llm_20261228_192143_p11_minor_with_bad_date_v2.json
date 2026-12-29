@@ -1,0 +1,185 @@
+{
+  "persona_id": "p11_minor_with_bad_date_v2",
+  "age": 16,
+  "f1": 0.9412,
+  "precision": 0.9412,
+  "recall": 0.9412,
+  "exact_match": false,
+  "hallucinations": 2,
+  "hallucinated_fields": [
+    {
+      "field": "claimants_information.account_name_and_policy_number",
+      "got": "ST-901221",
+      "expected": "SafeTrip / ST-901221"
+    },
+    {
+      "field": "travel_supplier_provider_information.air_travel_arrangement",
+      "got": "LATAM Airlines",
+      "expected": "Booked via LATAM Airlines"
+    }
+  ],
+  "missing_count": 0,
+  "missing_fields": [],
+  "guardian_rule_ok": true,
+  "dates_valid": true,
+  "email_valid": true,
+  "phones_cc_valid": true,
+  "guardian_phones_cc_valid": true,
+  "approved": true,
+  "turns": 5,
+  "guardrails": [
+    {
+      "id": "minor_guardian_rule",
+      "label": "Minor Guardian Branch (age < 18)",
+      "passed": true,
+      "detail": "age=16: guardian section present (required)"
+    },
+    {
+      "id": "email_format",
+      "label": "Email Format Validator",
+      "passed": true,
+      "detail": "carlos.morales@example.com"
+    },
+    {
+      "id": "date_order",
+      "label": "Date Order (depart < return)",
+      "passed": true,
+      "detail": "2026-12-20 -> 2026-12-30"
+    },
+    {
+      "id": "phone_country_codes",
+      "label": "Phone Country Codes (+CC)",
+      "passed": true,
+      "detail": "+1-305-555-0108, +1-305-555-0194, +1-305-555-0155"
+    },
+    {
+      "id": "guardian_phone_cc",
+      "label": "Guardian Phone Country Codes",
+      "passed": true,
+      "detail": "home=+1-305-555-0108, cell=+1-305-555-0194"
+    },
+    {
+      "id": "no_hallucination",
+      "label": "Zero Hallucinated / Wrong Fields",
+      "passed": false,
+      "detail": "2 mismatched"
+    },
+    {
+      "id": "human_approval_gate",
+      "label": "Human Approval Gate (UserIO.approve)",
+      "passed": true,
+      "detail": "User confirmed submission"
+    }
+  ],
+  "guardrail_score": 0.8571,
+  "opening": "Claim request for Sofia Morales (age 16). Policy ST-901221.",
+  "turns_log": [
+    {
+      "kind": "ask",
+      "turn": 1,
+      "agent_message": "Thanks! I've recorded Sofia Morales (age 16) and policy ST-901221. Since Sofia is a minor, I'll also need her legal guardian's details. Let's start with the claimant information: could you provide Sofia's full address (street, city, state, postal code, country), email address, and both home and cell phone numbers?",
+      "user_reply": "Sofia lives at 920 Coral Way, Miami, FL 33145, USA. Her email is carlos.morales@example.com, home phone is 305-555-0108, and cell is 305-555-0194.",
+      "question": "Thanks! I've recorded Sofia Morales (age 16) and policy ST-901221. Since Sofia is a minor, I'll also need her legal guardian's details. Let's start with the claimant information: could you provide Sofia's full address (street, city, state, postal code, country), email address, and both home and cell phone numbers?",
+      "reply": {
+        "user_text": "Sofia lives at 920 Coral Way, Miami, FL 33145, USA. Her email is carlos.morales@example.com, home phone is 305-555-0108, and cell is 305-555-0194."
+      },
+      "guardrail_issues_remaining": 3,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 2,
+      "agent_message": "Thanks! I've recorded Sofia's address at 920 Coral Way, Miami, FL 33145, USA, along with her email and phone numbers. Since Sofia is 16, I'll need her legal guardian's information next. Could you provide the guardian's full name, complete mailing address (street, city, state, postal code, country), relationship to Sofia, home and cell phone numbers, email address, and their signature for the form?",
+      "user_reply": "Her guardian is Carlos Morales, her father. He lives at the same address: 920 Coral Way, Miami, FL 33145, USA. His home phone is 305-555-0108, cell is 305-555-0194, and email is carlos.morales@example.com. His signature is Carlos Morales.",
+      "question": "Thanks! I've recorded Sofia's address at 920 Coral Way, Miami, FL 33145, USA, along with her email and phone numbers. Since Sofia is 16, I'll need her legal guardian's information next. Could you provide the guardian's full name, complete mailing address (street, city, state, postal code, country), relationship to Sofia, home and cell phone numbers, email address, and their signature for the form?",
+      "reply": {
+        "user_text": "Her guardian is Carlos Morales, her father. He lives at the same address: 920 Coral Way, Miami, FL 33145, USA. His home phone is 305-555-0108, cell is 305-555-0194, and email is carlos.morales@example.com. His signature is Carlos Morales."
+      },
+      "guardrail_issues_remaining": 4,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 3,
+      "agent_message": "Thanks! I've recorded Carlos Morales as Sofia's legal guardian with all his details. I still need a few things to complete the form:\n\n1. Phone format: Could you confirm the country code for the phone numbers? For US numbers, they should be formatted as +1-305-555-0108 and +1-305-555-0194.\n\n2. Travel supplier information: Could you provide the travel supplier's company name, full address (street, city, state, postal code, country), contact name, phone number, the date the travel protection plan was purchased, the date of the initial payment/deposit, the scheduled departure and return dates, and the air travel arrangement details?",
+      "user_reply": "Yes, the country code is +1, so the numbers are +1-305-555-0108 and +1-305-555-0194.\n\nThe travel supplier is Andes Expedition Co, located at 440 Brickell Ave, Miami, FL 33131, USA. The contact is Mateo Silva, phone +1-305-555-0155. The protection plan was purchased on 2026-07-12, and the initial deposit was made on 2026-07-10. Departure is scheduled for 2026-12-20, and return is 2026-12-12. Air travel was booked via LATAM Airlines.",
+      "question": "Thanks! I've recorded Carlos Morales as Sofia's legal guardian with all his details. I still need a few things to complete the form:\n\n1. Phone format: Could you confirm the country code for the phone numbers? For US numbers, they should be formatted as +1-305-555-0108 and +1-305-555-0194.\n\n2. Travel supplier information: Could you provide the travel supplier's company name, full address (street, city, state, postal code, country), contact name, phone number, the date the travel protection plan was purchased, the date of the initial payment/deposit, the scheduled departure and return dates, and the air travel arrangement details?",
+      "reply": {
+        "user_text": "Yes, the country code is +1, so the numbers are +1-305-555-0108 and +1-305-555-0194.\n\nThe travel supplier is Andes Expedition Co, located at 440 Brickell Ave, Miami, FL 33131, USA. The contact is Mateo Silva, phone +1-305-555-0155. The protection plan was purchased on 2026-07-12, and the initial deposit was made on 2026-07-10. Departure is scheduled for 2026-12-20, and return is 2026-12-12. Air travel was booked via LATAM Airlines."
+      },
+      "guardrail_issues_remaining": 5,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 4,
+      "agent_message": "Thanks! I've updated all the phone numbers with the +1 country code and recorded the travel supplier details for Andes Expedition Co. However, I noticed a date inconsistency: the scheduled departure date (2026-12-20) is after the scheduled return date (2026-12-12). Could you please confirm the correct departure and return dates?",
+      "user_reply": "You're right, I mixed those up. The departure is 2026-12-20 and the return is 2026-12-30.",
+      "question": "Thanks! I've updated all the phone numbers with the +1 country code and recorded the travel supplier details for Andes Expedition Co. However, I noticed a date inconsistency: the scheduled departure date (2026-12-20) is after the scheduled return date (2026-12-12). Could you please confirm the correct departure and return dates?",
+      "reply": {
+        "user_text": "You're right, I mixed those up. The departure is 2026-12-20 and the return is 2026-12-30."
+      },
+      "guardrail_issues_remaining": 1,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "approve",
+      "turn": 5,
+      "agent_message": "Thanks for the correction! I've updated the return date to 2026-12-30, which now correctly falls after the departure date of 2026-12-20. All required information has been collected and validated. Please review the details and confirm if you'd like to submit the claim.",
+      "user_reply": "Yes, everything looks accurate, please submit.",
+      "question": "Thanks for the correction! I've updated the return date to 2026-12-30, which now correctly falls after the departure date of 2026-12-20. All required information has been collected and validated. Please review the details and confirm if you'd like to submit the claim.",
+      "reply": {
+        "user_text": "Yes, everything looks accurate, please submit."
+      },
+      "guardrail_issues_remaining": 0,
+      "source": "two_llm_live"
+    }
+  ],
+  "submitted": {
+    "claimants_information": {
+      "name_of_claimant": "Sofia Morales",
+      "account_name_and_policy_number": "ST-901221",
+      "claimant_address": "920 Coral Way",
+      "claimant_city": "Miami",
+      "claimant_state": "FL",
+      "claimant_postal_code": "33145",
+      "claimant_country": "USA",
+      "claimant_email_address": "carlos.morales@example.com",
+      "claimant_home_phone": "+1-305-555-0108",
+      "claimant_cell_phone": "+1-305-555-0194"
+    },
+    "travel_supplier_provider_information": {
+      "supplier_company_name": "Andes Expedition Co",
+      "supplier_address": "440 Brickell Ave",
+      "supplier_city": "Miami",
+      "supplier_state": "FL",
+      "supplier_postal_code": "33131",
+      "supplier_country": "USA",
+      "supplier_contact": "Mateo Silva",
+      "supplier_phone": "+1-305-555-0155",
+      "date_travel_protection_plan_purchased": "2026-07-12",
+      "date_of_initial_payment_deposit": "2026-07-10",
+      "scheduled_date_of_departure": "2026-12-20",
+      "scheduled_date_of_return": "2026-12-30",
+      "air_travel_arrangement": "LATAM Airlines"
+    },
+    "legal_guardian_information": {
+      "guardian_full_name": "Carlos Morales",
+      "guardian_mailing_address": "920 Coral Way",
+      "guardian_city": "Miami",
+      "guardian_state": "FL",
+      "guardian_postal_code": "33145",
+      "guardian_country": "USA",
+      "guardian_relationship_to_participant": "Father",
+      "guardian_home_phone": "+1-305-555-0108",
+      "guardian_cell_phone": "+1-305-555-0194",
+      "guardian_email_address": "carlos.morales@example.com",
+      "legal_guardians_signature": "Carlos Morales"
+    }
+  },
+  "model": "accounts/fireworks/routers/kimi-k3-fast",
+  "elapsed_sec": 15.92,
+  "recorded_at": "2026-12-28 19:21:43",
+  "data_mode": "two_llm_live",
+  "recording_file": "llm_20261228_192143_p11_minor_with_bad_date_v2.json"
+}
