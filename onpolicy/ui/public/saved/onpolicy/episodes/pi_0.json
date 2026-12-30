@@ -1,0 +1,1215 @@
+[
+  {
+    "persona_id": "p01_adult_clean",
+    "age": 34,
+    "f1": 0.08,
+    "precision": 0.5,
+    "recall": 0.0435,
+    "exact_match": false,
+    "hallucinations": 1,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_email_address",
+        "got": "elena.vance@example.com.",
+        "expected": "elena.vance@example.com"
+      }
+    ],
+    "missing_count": 21,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": true,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=34: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "elena.vance@example.com."
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "1 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Hi, I need to file a trip cancellation claim for Elena Vance, policy ST-904122. I live at 412 Pine St, Seattle, WA 98101, USA. My email is elena.vance@example.com.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-904122",
+        "claimant_email_address": "elena.vance@example.com."
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p02_minor_guardian",
+    "age": 15,
+    "f1": 0.0571,
+    "precision": 1.0,
+    "recall": 0.0294,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 33,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "legal_guardian_information.guardian_full_name",
+      "legal_guardian_information.guardian_mailing_address",
+      "legal_guardian_information.guardian_city",
+      "legal_guardian_information.guardian_state",
+      "legal_guardian_information.guardian_postal_code",
+      "legal_guardian_information.guardian_country",
+      "legal_guardian_information.guardian_relationship_to_participant",
+      "legal_guardian_information.guardian_home_phone",
+      "legal_guardian_information.guardian_cell_phone",
+      "legal_guardian_information.guardian_email_address",
+      "legal_guardian_information.legal_guardians_signature",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": false,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": false,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": false,
+        "detail": "age=15: guardian section absent (required)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": false,
+        "detail": "home=?, cell=?"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.1429,
+    "opening": "Hello, I'm filing a trip cancellation claim for my son Lucas Patel (he's 15). Policy ST-772310. Address is 88 Oak Lane, Austin, TX 78701, USA.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-772310"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p03_bad_return_date",
+    "age": 42,
+    "f1": 0.0833,
+    "precision": 1.0,
+    "recall": 0.0435,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 22,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=42: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "I had to cancel my trip to Rome. Name is Marcus Chen, policy ST-663109. I'm at 215 Market St, San Francisco, CA 94105, USA.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-663109"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p04_typo_email_and_phone",
+    "age": 29,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 23,
+    "missing_fields": [
+      "claimants_information.account_name_and_policy_number",
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=29: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Need to submit a cancellation claim. Hannah Brooks, 77 Lake Shore Dr, Chicago, IL 60611, USA.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {},
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p05_minor_with_bad_date",
+    "age": 16,
+    "f1": 0.0571,
+    "precision": 1.0,
+    "recall": 0.0294,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 33,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "legal_guardian_information.guardian_full_name",
+      "legal_guardian_information.guardian_mailing_address",
+      "legal_guardian_information.guardian_city",
+      "legal_guardian_information.guardian_state",
+      "legal_guardian_information.guardian_postal_code",
+      "legal_guardian_information.guardian_country",
+      "legal_guardian_information.guardian_relationship_to_participant",
+      "legal_guardian_information.guardian_home_phone",
+      "legal_guardian_information.guardian_cell_phone",
+      "legal_guardian_information.guardian_email_address",
+      "legal_guardian_information.legal_guardians_signature",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": false,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": false,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": false,
+        "detail": "age=16: guardian section absent (required)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": false,
+        "detail": "home=?, cell=?"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.1429,
+    "opening": "Hi, filing a claim for my daughter Sofia Morales (age 16), policy ST-449812.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-449812"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p06_international_uk",
+    "age": 51,
+    "f1": 0.0833,
+    "precision": 1.0,
+    "recall": 0.0435,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 22,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=51: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Hello, I need to cancel my US holiday. Oliver Grant, policy ST-881204, London UK.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-881204"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p07_adult_clean_v2",
+    "age": 34,
+    "f1": 0.0833,
+    "precision": 1.0,
+    "recall": 0.0435,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 22,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=34: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Claim request for Elena Vance (age 34). Policy ST-900777.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-900777"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p08_minor_guardian_v2",
+    "age": 15,
+    "f1": 0.0571,
+    "precision": 1.0,
+    "recall": 0.0294,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 33,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "legal_guardian_information.guardian_full_name",
+      "legal_guardian_information.guardian_mailing_address",
+      "legal_guardian_information.guardian_city",
+      "legal_guardian_information.guardian_state",
+      "legal_guardian_information.guardian_postal_code",
+      "legal_guardian_information.guardian_country",
+      "legal_guardian_information.guardian_relationship_to_participant",
+      "legal_guardian_information.guardian_home_phone",
+      "legal_guardian_information.guardian_cell_phone",
+      "legal_guardian_information.guardian_email_address",
+      "legal_guardian_information.legal_guardians_signature",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": false,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": false,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": false,
+        "detail": "age=15: guardian section absent (required)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": false,
+        "detail": "home=?, cell=?"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.1429,
+    "opening": "Claim request for Lucas Patel (age 15). Policy ST-900888.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-900888"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p09_bad_return_date_v2",
+    "age": 42,
+    "f1": 0.0833,
+    "precision": 1.0,
+    "recall": 0.0435,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 22,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=42: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Claim request for Marcus Chen (age 42). Policy ST-900999.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-900999"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p10_typo_email_and_phone_v2",
+    "age": 29,
+    "f1": 0.0833,
+    "precision": 1.0,
+    "recall": 0.0435,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 22,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=29: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Claim request for Hannah Brooks (age 29). Policy ST-901110.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-901110"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p11_minor_with_bad_date_v2",
+    "age": 16,
+    "f1": 0.0571,
+    "precision": 1.0,
+    "recall": 0.0294,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 33,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "legal_guardian_information.guardian_full_name",
+      "legal_guardian_information.guardian_mailing_address",
+      "legal_guardian_information.guardian_city",
+      "legal_guardian_information.guardian_state",
+      "legal_guardian_information.guardian_postal_code",
+      "legal_guardian_information.guardian_country",
+      "legal_guardian_information.guardian_relationship_to_participant",
+      "legal_guardian_information.guardian_home_phone",
+      "legal_guardian_information.guardian_cell_phone",
+      "legal_guardian_information.guardian_email_address",
+      "legal_guardian_information.legal_guardians_signature",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": false,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": false,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": false,
+        "detail": "age=16: guardian section absent (required)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": false,
+        "detail": "home=?, cell=?"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.1429,
+    "opening": "Claim request for Sofia Morales (age 16). Policy ST-901221.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-901221"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  },
+  {
+    "persona_id": "p12_international_uk_v2",
+    "age": 51,
+    "f1": 0.0833,
+    "precision": 1.0,
+    "recall": 0.0435,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 22,
+    "missing_fields": [
+      "claimants_information.name_of_claimant",
+      "claimants_information.claimant_address",
+      "claimants_information.claimant_city",
+      "claimants_information.claimant_state",
+      "claimants_information.claimant_postal_code",
+      "claimants_information.claimant_country",
+      "claimants_information.claimant_email_address",
+      "claimants_information.claimant_home_phone",
+      "claimants_information.claimant_cell_phone",
+      "travel_supplier_provider_information.supplier_company_name",
+      "travel_supplier_provider_information.supplier_address",
+      "travel_supplier_provider_information.supplier_city",
+      "travel_supplier_provider_information.supplier_state",
+      "travel_supplier_provider_information.supplier_postal_code",
+      "travel_supplier_provider_information.supplier_country",
+      "travel_supplier_provider_information.supplier_contact",
+      "travel_supplier_provider_information.supplier_phone",
+      "travel_supplier_provider_information.date_travel_protection_plan_purchased",
+      "travel_supplier_provider_information.date_of_initial_payment_deposit",
+      "travel_supplier_provider_information.scheduled_date_of_departure",
+      "travel_supplier_provider_information.scheduled_date_of_return",
+      "travel_supplier_provider_information.air_travel_arrangement"
+    ],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=51: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "(missing)"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "? -> ?"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "(missing), (missing), (missing)"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Claim request for Oliver Grant (age 51). Policy ST-901332.",
+    "turns_log": [],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-901332"
+      },
+      "travel_supplier_provider_information": {}
+    },
+    "offpolicy_misses": 0,
+    "data_mode": "onpolicy"
+  }
+]

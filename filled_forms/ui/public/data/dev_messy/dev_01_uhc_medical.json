@@ -1,0 +1,538 @@
+{
+ "id": "dev_01_uhc_medical",
+ "form": "uhc_medical",
+ "style": "messy",
+ "font": "open-sans",
+ "person": {
+  "id": "dev_01",
+  "split": "dev",
+  "name": "Elena Vance",
+  "age": 34,
+  "country": "USA",
+  "tags": []
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "member.id": {
+   "value": "4538896324",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    38.7,
+    31.4,
+    211.4,
+    48.8
+   ],
+   "one_box_per_letter": true
+  },
+  "member.group_number": {
+   "value": "9760256",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    352.9,
+    31.2,
+    463.1,
+    48.6
+   ],
+   "one_box_per_letter": true
+  },
+  "patient.name": {
+   "value": "Vance, Elena",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    38.1,
+    85.2,
+    321.1,
+    102.8
+   ]
+  },
+  "patient.date_of_birth": {
+   "value": "01/06/1992",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    352.8,
+    87.1,
+    508.1,
+    102.5
+   ],
+   "iso": "1992-01-06",
+   "one_box_per_letter": true
+  },
+  "patient.address": {
+   "value": "113 Fenwick Ln",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    38.1,
+    111.3,
+    321.1,
+    128.9
+   ]
+  },
+  "patient.gender": {
+   "value": "M",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    388.6,
+    115.3,
+    396.9,
+    123.6
+   ]
+  },
+  "patient.city": {
+   "value": "Atlanta",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    38.1,
+    139.3,
+    195.9,
+    156.9
+   ]
+  },
+  "patient.state": {
+   "value": "GA",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    205.3,
+    139.7,
+    236.1,
+    155.6
+   ],
+   "one_box_per_letter": true
+  },
+  "patient.postal_code": {
+   "value": "30303",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    242.1,
+    139.7,
+    321.5,
+    155.1
+   ],
+   "one_box_per_letter": true
+  },
+  "patient.new_address": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    442.9,
+    136.7,
+    451.2,
+    145.0
+   ]
+  },
+  "patient.phone": {
+   "value": "(404) 555-0150",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    44.7,
+    167.1,
+    223.2,
+    182.0
+   ],
+   "one_box_per_letter": true
+  },
+  "patient.relationship": {
+   "value": "Other Dependent",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    483.3,
+    170.1,
+    491.6,
+    178.3
+   ]
+  },
+  "policyholder.name": {
+   "value": "Vance, Dana",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    217.1,
+    322.1,
+    234.7
+   ]
+  },
+  "policyholder.phone": {
+   "value": "(206) 555-0152",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    358.9,
+    220.0,
+    537.4,
+    234.9
+   ],
+   "one_box_per_letter": true
+  },
+  "policyholder.address": {
+   "value": "113 Fenwick Ln",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    243.2,
+    322.1,
+    260.8
+   ]
+  },
+  "policyholder.date_of_birth": {
+   "value": "01/15/1979",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    353.3,
+    252.6,
+    508.6,
+    268.0
+   ],
+   "iso": "1979-01-15",
+   "one_box_per_letter": true
+  },
+  "policyholder.city": {
+   "value": "Atlanta",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    269.7,
+    196.9,
+    287.3
+   ]
+  },
+  "policyholder.state": {
+   "value": "GA",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    205.3,
+    271.7,
+    236.1,
+    287.6
+   ],
+   "one_box_per_letter": true
+  },
+  "policyholder.postal_code": {
+   "value": "30303",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    242.1,
+    271.7,
+    321.5,
+    287.1
+   ],
+   "one_box_per_letter": true
+  },
+  "policyholder.new_address": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    442.2,
+    279.8,
+    450.4,
+    288.1
+   ]
+  },
+  "provider.name": {
+   "value": "Dr. Lena Brandt",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    321.1,
+    322.1,
+    338.7
+   ]
+  },
+  "provider.tax_id": {
+   "value": "00-0000704",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    351.2,
+    321.1,
+    592.7,
+    338.7
+   ]
+  },
+  "provider.npi": {
+   "value": "0000003272",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    346.9,
+    322.1,
+    364.5
+   ]
+  },
+  "provider.facility": {
+   "value": "Lakeside Clinic and Rehabilitation Center, see the attached letter",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    351.7,
+    346.9,
+    593.2,
+    364.5
+   ],
+   "too_long": "below"
+  },
+  "provider.address": {
+   "value": "969 Juniper Ct",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.1,
+    372.7,
+    323.1,
+    390.3
+   ]
+  },
+  "provider.service_address": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    351.7,
+    372.7,
+    593.2,
+    390.3
+   ]
+  },
+  "provider.city": {
+   "value": "Denver",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    399.2,
+    196.9,
+    416.8
+   ]
+  },
+  "provider.state": {
+   "value": "CO",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    202.3,
+    401.1,
+    233.1,
+    417.0
+   ],
+   "one_box_per_letter": true
+  },
+  "provider.postal_code": {
+   "value": "80202",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    242.1,
+    401.1,
+    321.5,
+    416.5
+   ],
+   "one_box_per_letter": true
+  },
+  "provider.phone": {
+   "value": "(303) 555-0118",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    359.9,
+    401.1,
+    538.4,
+    416.5
+   ],
+   "one_box_per_letter": true
+  },
+  "accident.date": {
+   "value": null,
+   "kind": "date",
+   "page": 2,
+   "box": [
+    112.7,
+    439.8,
+    268.0,
+    455.2
+   ],
+   "one_box_per_letter": true
+  },
+  "accident.type": {
+   "value": null,
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    426.2,
+    444.9,
+    503.9,
+    453.1
+   ]
+  },
+  "accident.description": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    468.2,
+    590.7,
+    516.7
+   ]
+  },
+  "other_insurance.has": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    238.8,
+    537.2,
+    247.1,
+    545.5
+   ]
+  },
+  "other_insurance.person": {
+   "value": "Vance, Elena",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    561.0,
+    388.9,
+    578.6
+   ]
+  },
+  "other_insurance.date_of_birth": {
+   "value": "01/06/1992",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    402.6,
+    563.7,
+    557.9,
+    579.1
+   ],
+   "iso": "1992-01-06",
+   "one_box_per_letter": true
+  },
+  "other_insurance.carrier": {
+   "value": "Evergreen Mutual",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    589.8,
+    194.8,
+    607.4
+   ]
+  },
+  "other_insurance.policy_number": {
+   "value": "H4593513",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    204.0,
+    589.8,
+    390.2,
+    607.4
+   ]
+  },
+  "other_insurance.employer": {
+   "value": "Northline Airways",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    402.7,
+    589.8,
+    588.8,
+    607.4
+   ]
+  },
+  "other_insurance.effective": {
+   "value": "07/29/2024",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    38.7,
+    618.2,
+    194.0,
+    633.6
+   ],
+   "iso": "2024-07-29",
+   "one_box_per_letter": true
+  },
+  "other_insurance.cancelled": {
+   "value": "05/25/2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    205.0,
+    618.2,
+    360.6,
+    633.9
+   ],
+   "iso": "2026-05-25",
+   "one_box_per_letter": true
+  },
+  "other_insurance.eob": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    521.4,
+    620.4,
+    529.7,
+    628.7
+   ]
+  },
+  "benefits.pay_provider": {
+   "value": null,
+   "kind": "check",
+   "page": 2,
+   "box": [
+    39.3,
+    660.7,
+    48.5,
+    669.6
+   ]
+  },
+  "signed.name": {
+   "value": "Elena Vance",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    83.3,
+    701.1,
+    391.1,
+    716.5
+   ]
+  },
+  "signed.date": {
+   "value": "08/14/2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    431.5,
+    700.5,
+    585.8,
+    715.9
+   ],
+   "iso": "2026-08-14",
+   "one_box_per_letter": true
+  }
+ }
+}

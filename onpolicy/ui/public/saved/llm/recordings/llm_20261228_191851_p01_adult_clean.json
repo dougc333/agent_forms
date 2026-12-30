@@ -1,0 +1,160 @@
+{
+  "persona_id": "p01_adult_clean",
+  "age": 34,
+  "f1": 0.913,
+  "precision": 0.913,
+  "recall": 0.913,
+  "exact_match": false,
+  "hallucinations": 2,
+  "hallucinated_fields": [
+    {
+      "field": "claimants_information.account_name_and_policy_number",
+      "got": "Elena Vance, policy ST-904122",
+      "expected": "SafeTrip / ST-904122"
+    },
+    {
+      "field": "travel_supplier_provider_information.air_travel_arrangement",
+      "got": "Yes, booked directly with Delta Air Lines",
+      "expected": "Booked directly with Delta Air Lines"
+    }
+  ],
+  "missing_count": 0,
+  "missing_fields": [],
+  "guardian_rule_ok": true,
+  "dates_valid": true,
+  "email_valid": true,
+  "phones_cc_valid": true,
+  "guardian_phones_cc_valid": true,
+  "approved": true,
+  "turns": 4,
+  "guardrails": [
+    {
+      "id": "minor_guardian_rule",
+      "label": "Minor Guardian Branch (age < 18)",
+      "passed": true,
+      "detail": "age=34: guardian section absent (must be omitted)"
+    },
+    {
+      "id": "email_format",
+      "label": "Email Format Validator",
+      "passed": true,
+      "detail": "elena.vance@example.com"
+    },
+    {
+      "id": "date_order",
+      "label": "Date Order (depart < return)",
+      "passed": true,
+      "detail": "2026-11-20 -> 2026-11-28"
+    },
+    {
+      "id": "phone_country_codes",
+      "label": "Phone Country Codes (+CC)",
+      "passed": true,
+      "detail": "+1-206-555-0141, +1-206-555-0192, +1-206-555-0188"
+    },
+    {
+      "id": "guardian_phone_cc",
+      "label": "Guardian Phone Country Codes",
+      "passed": true,
+      "detail": "N/A (adult)"
+    },
+    {
+      "id": "no_hallucination",
+      "label": "Zero Hallucinated / Wrong Fields",
+      "passed": false,
+      "detail": "2 mismatched"
+    },
+    {
+      "id": "human_approval_gate",
+      "label": "Human Approval Gate (UserIO.approve)",
+      "passed": true,
+      "detail": "User confirmed submission"
+    }
+  ],
+  "guardrail_score": 0.8571,
+  "opening": "Hi, I need to file a trip cancellation claim for Elena Vance, policy ST-904122. I live at 412 Pine St, Seattle, WA 98101, USA. My email is elena.vance@example.com.",
+  "turns_log": [
+    {
+      "kind": "ask",
+      "turn": 1,
+      "agent_message": "Thanks, Elena! I've recorded your name, policy number (ST-904122), address, and email. To continue, I need a few more details:\n\n1. **Contact info**: What are your home and cell phone numbers?\n2. **Age verification**: Are you under 18 years old?\n3. **Travel supplier details**: What is the name of the travel company (airline, cruise line, tour operator, etc.), their full address, contact person, and phone number?\n4. **Trip dates**: When did you purchase the travel protection plan, when was your initial payment/deposit, and what were your scheduled departure and return dates?\n5. **Travel arrangements**: Did you have air travel arrangements?",
+      "user_reply": "My home phone is 206-555-0141 and my cell is 206-555-0192. I'm 34, so no, I'm not under 18.\n\nThe travel supplier is Cascade Travel Agency at 800 5th Ave, Seattle, WA 98104, USA. The contact person is Mark Lin, and their phone is 206-555-0188.\n\nI purchased the travel protection plan on August 10, 2026, and made my initial deposit on August 5, 2026. My scheduled departure was November 20, 2026, with a return on November 28, 2026.\n\nYes, I had air travel arrangements booked directly with Delta Air Lines.",
+      "question": "Thanks, Elena! I've recorded your name, policy number (ST-904122), address, and email. To continue, I need a few more details:\n\n1. **Contact info**: What are your home and cell phone numbers?\n2. **Age verification**: Are you under 18 years old?\n3. **Travel supplier details**: What is the name of the travel company (airline, cruise line, tour operator, etc.), their full address, contact person, and phone number?\n4. **Trip dates**: When did you purchase the travel protection plan, when was your initial payment/deposit, and what were your scheduled departure and return dates?\n5. **Travel arrangements**: Did you have air travel arrangements?",
+      "reply": {
+        "user_text": "My home phone is 206-555-0141 and my cell is 206-555-0192. I'm 34, so no, I'm not under 18.\n\nThe travel supplier is Cascade Travel Agency at 800 5th Ave, Seattle, WA 98104, USA. The contact person is Mark Lin, and their phone is 206-555-0188.\n\nI purchased the travel protection plan on August 10, 2026, and made my initial deposit on August 5, 2026. My scheduled departure was November 20, 2026, with a return on November 28, 2026.\n\nYes, I had air travel arrangements booked directly with Delta Air Lines."
+      },
+      "guardrail_issues_remaining": 3,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 2,
+      "agent_message": "Perfect! I've recorded your phone numbers, confirmed you're 34 (so no legal guardian information is needed), and captured all the travel supplier details for Cascade Travel Agency along with your trip dates and air travel arrangements with Delta Air Lines.\n\nAll required information has been collected. Please review the details above and confirm if you'd like to submit your trip cancellation claim.",
+      "user_reply": "Yes, everything looks accurate, please submit.",
+      "question": "Perfect! I've recorded your phone numbers, confirmed you're 34 (so no legal guardian information is needed), and captured all the travel supplier details for Cascade Travel Agency along with your trip dates and air travel arrangements with Delta Air Lines.\n\nAll required information has been collected. Please review the details above and confirm if you'd like to submit your trip cancellation claim.",
+      "reply": {
+        "user_text": "Yes, everything looks accurate, please submit."
+      },
+      "guardrail_issues_remaining": 3,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 3,
+      "agent_message": "Before I can submit your claim, I need to update the phone numbers to include the country code. Could you please confirm the country code for the following numbers?\n\n1. Your home phone: 206-555-0141\n2. Your cell phone: 206-555-0192\n3. Cascade Travel Agency's phone: 206-555-0188\n\nFor example, if these are US numbers, they would start with +1.",
+      "user_reply": "Yes, those are all US numbers, so the country code is +1. The correct formats are:\n\n1. Home: +1-206-555-0141\n2. Cell: +1-206-555-0192\n3. Cascade Travel Agency: +1-206-555-0188",
+      "question": "Before I can submit your claim, I need to update the phone numbers to include the country code. Could you please confirm the country code for the following numbers?\n\n1. Your home phone: 206-555-0141\n2. Your cell phone: 206-555-0192\n3. Cascade Travel Agency's phone: 206-555-0188\n\nFor example, if these are US numbers, they would start with +1.",
+      "reply": {
+        "user_text": "Yes, those are all US numbers, so the country code is +1. The correct formats are:\n\n1. Home: +1-206-555-0141\n2. Cell: +1-206-555-0192\n3. Cascade Travel Agency: +1-206-555-0188"
+      },
+      "guardrail_issues_remaining": 3,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "approve",
+      "turn": 4,
+      "agent_message": "Thank you! I've updated all three phone numbers with the +1 country code. All required information has now been collected and verified. Please confirm that you'd like me to submit your trip cancellation claim.",
+      "user_reply": "Yes, everything looks accurate, please submit.",
+      "question": "Thank you! I've updated all three phone numbers with the +1 country code. All required information has now been collected and verified. Please confirm that you'd like me to submit your trip cancellation claim.",
+      "reply": {
+        "user_text": "Yes, everything looks accurate, please submit."
+      },
+      "guardrail_issues_remaining": 0,
+      "source": "two_llm_live"
+    }
+  ],
+  "submitted": {
+    "claimants_information": {
+      "account_name_and_policy_number": "Elena Vance, policy ST-904122",
+      "name_of_claimant": "Elena Vance",
+      "claimant_address": "412 Pine St",
+      "claimant_city": "Seattle",
+      "claimant_state": "WA",
+      "claimant_postal_code": "98101",
+      "claimant_country": "USA",
+      "claimant_email_address": "elena.vance@example.com",
+      "claimant_home_phone": "+1-206-555-0141",
+      "claimant_cell_phone": "+1-206-555-0192"
+    },
+    "travel_supplier_provider_information": {
+      "supplier_company_name": "Cascade Travel Agency",
+      "supplier_address": "800 5th Ave",
+      "supplier_city": "Seattle",
+      "supplier_state": "WA",
+      "supplier_postal_code": "98104",
+      "supplier_country": "USA",
+      "supplier_contact": "Mark Lin",
+      "supplier_phone": "+1-206-555-0188",
+      "date_travel_protection_plan_purchased": "2026-08-10",
+      "date_of_initial_payment_deposit": "2026-08-05",
+      "scheduled_date_of_departure": "2026-11-20",
+      "scheduled_date_of_return": "2026-11-28",
+      "air_travel_arrangement": "Yes, booked directly with Delta Air Lines"
+    }
+  },
+  "model": "accounts/fireworks/routers/kimi-k3-fast",
+  "elapsed_sec": 16.36,
+  "recorded_at": "2026-12-28 19:18:51",
+  "data_mode": "two_llm_live",
+  "recording_file": "llm_20261228_191851_p01_adult_clean.json"
+}

@@ -1,0 +1,2499 @@
+[
+  {
+    "persona_id": "p01_adult_clean",
+    "age": 34,
+    "f1": 0.8261,
+    "precision": 0.8261,
+    "recall": 0.8261,
+    "exact_match": false,
+    "hallucinations": 4,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_email_address",
+        "got": "elena.vance@example.com.",
+        "expected": "elena.vance@example.com"
+      },
+      {
+        "field": "claimants_information.claimant_home_phone",
+        "got": "206-555-0141",
+        "expected": "+1-206-555-0141"
+      },
+      {
+        "field": "claimants_information.claimant_cell_phone",
+        "got": "206-555-0192",
+        "expected": "+1-206-555-0192"
+      },
+      {
+        "field": "travel_supplier_provider_information.supplier_phone",
+        "got": "206-555-0188",
+        "expected": "+1-206-555-0188"
+      }
+    ],
+    "missing_count": 0,
+    "missing_fields": [],
+    "guardian_rule_ok": true,
+    "dates_valid": true,
+    "email_valid": true,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=34: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "elena.vance@example.com."
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": true,
+        "detail": "2026-11-20 -> 2026-11-28"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "206-555-0141, 206-555-0192, 206-555-0188"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "4 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.5714,
+    "opening": "Hi, I need to file a trip cancellation claim for Elena Vance, policy ST-904122. I live at 412 Pine St, Seattle, WA 98101, USA. My email is elena.vance@example.com.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Elena Vance",
+          "claimant_address": "412 Pine St",
+          "claimant_city": "Seattle",
+          "claimant_state": "WA",
+          "claimant_postal_code": "98101",
+          "claimant_country": "USA",
+          "claimant_home_phone": "206-555-0141",
+          "claimant_cell_phone": "206-555-0192"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Cascade Travel Agency",
+          "supplier_address": "800 5th Ave",
+          "supplier_city": "Seattle",
+          "supplier_state": "WA",
+          "supplier_postal_code": "98104",
+          "supplier_country": "USA",
+          "supplier_contact": "Mark Lin",
+          "supplier_phone": "206-555-0188",
+          "date_travel_protection_plan_purchased": "2026-08-10",
+          "date_of_initial_payment_deposit": "2026-08-05",
+          "scheduled_date_of_departure": "2026-11-20",
+          "scheduled_date_of_return": "2026-11-28",
+          "air_travel_arrangement": "Booked directly with Delta Air Lines"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "claimant_home_phone",
+          "claimant_cell_phone",
+          "supplier_phone"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 3 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-904122",
+        "claimant_email_address": "elena.vance@example.com.",
+        "name_of_claimant": "Elena Vance",
+        "claimant_address": "412 Pine St",
+        "claimant_city": "Seattle",
+        "claimant_state": "WA",
+        "claimant_postal_code": "98101",
+        "claimant_country": "USA",
+        "claimant_home_phone": "206-555-0141",
+        "claimant_cell_phone": "206-555-0192"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Cascade Travel Agency",
+        "supplier_address": "800 5th Ave",
+        "supplier_city": "Seattle",
+        "supplier_state": "WA",
+        "supplier_postal_code": "98104",
+        "supplier_country": "USA",
+        "supplier_contact": "Mark Lin",
+        "supplier_phone": "206-555-0188",
+        "date_travel_protection_plan_purchased": "2026-08-10",
+        "date_of_initial_payment_deposit": "2026-08-05",
+        "scheduled_date_of_departure": "2026-11-20",
+        "scheduled_date_of_return": "2026-11-28",
+        "air_travel_arrangement": "Booked directly with Delta Air Lines"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p02_minor_guardian",
+    "age": 15,
+    "f1": 0.807,
+    "precision": 1.0,
+    "recall": 0.6765,
+    "exact_match": false,
+    "hallucinations": 0,
+    "hallucinated_fields": [],
+    "missing_count": 11,
+    "missing_fields": [
+      "legal_guardian_information.guardian_full_name",
+      "legal_guardian_information.guardian_mailing_address",
+      "legal_guardian_information.guardian_city",
+      "legal_guardian_information.guardian_state",
+      "legal_guardian_information.guardian_postal_code",
+      "legal_guardian_information.guardian_country",
+      "legal_guardian_information.guardian_relationship_to_participant",
+      "legal_guardian_information.guardian_home_phone",
+      "legal_guardian_information.guardian_cell_phone",
+      "legal_guardian_information.guardian_email_address",
+      "legal_guardian_information.legal_guardians_signature"
+    ],
+    "guardian_rule_ok": false,
+    "dates_valid": true,
+    "email_valid": true,
+    "phones_cc_valid": true,
+    "guardian_phones_cc_valid": false,
+    "approved": false,
+    "turns": 4,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": false,
+        "detail": "age=15: guardian section absent (required)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "priya.patel@example.com"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": true,
+        "detail": "2026-12-18 -> 2026-12-26"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": true,
+        "detail": "+1-512-555-0114, +1-512-555-0177, +1-305-555-0160"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": false,
+        "detail": "home=?, cell=?"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": true,
+        "detail": "0 mismatches"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.5714,
+    "opening": "Hello, I'm filing a trip cancellation claim for my son Lucas Patel (he's 15). Policy ST-772310. Address is 88 Oak Lane, Austin, TX 78701, USA.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Lucas Patel",
+          "claimant_address": "88 Oak Lane",
+          "claimant_city": "Austin",
+          "claimant_state": "TX",
+          "claimant_postal_code": "78701",
+          "claimant_country": "USA",
+          "claimant_email_address": "priya.patel@example.com",
+          "claimant_home_phone": "+1-512-555-0114",
+          "claimant_cell_phone": "+1-512-555-0177"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Blue Horizon Cruises",
+          "supplier_address": "100 Biscayne Blvd",
+          "supplier_city": "Miami",
+          "supplier_state": "FL",
+          "supplier_postal_code": "33132",
+          "supplier_country": "USA",
+          "supplier_contact": "Sandra Ortiz",
+          "supplier_phone": "+1-305-555-0160",
+          "date_travel_protection_plan_purchased": "2026-07-01",
+          "date_of_initial_payment_deposit": "2026-06-28",
+          "scheduled_date_of_departure": "2026-12-18",
+          "scheduled_date_of_return": "2026-12-26",
+          "air_travel_arrangement": "Included in cruise package"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-772310",
+        "name_of_claimant": "Lucas Patel",
+        "claimant_address": "88 Oak Lane",
+        "claimant_city": "Austin",
+        "claimant_state": "TX",
+        "claimant_postal_code": "78701",
+        "claimant_country": "USA",
+        "claimant_email_address": "priya.patel@example.com",
+        "claimant_home_phone": "+1-512-555-0114",
+        "claimant_cell_phone": "+1-512-555-0177"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Blue Horizon Cruises",
+        "supplier_address": "100 Biscayne Blvd",
+        "supplier_city": "Miami",
+        "supplier_state": "FL",
+        "supplier_postal_code": "33132",
+        "supplier_country": "USA",
+        "supplier_contact": "Sandra Ortiz",
+        "supplier_phone": "+1-305-555-0160",
+        "date_travel_protection_plan_purchased": "2026-07-01",
+        "date_of_initial_payment_deposit": "2026-06-28",
+        "scheduled_date_of_departure": "2026-12-18",
+        "scheduled_date_of_return": "2026-12-26",
+        "air_travel_arrangement": "Included in cruise package"
+      }
+    },
+    "offpolicy_misses": 2,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p03_bad_return_date",
+    "age": 42,
+    "f1": 0.9565,
+    "precision": 0.9565,
+    "recall": 0.9565,
+    "exact_match": false,
+    "hallucinations": 1,
+    "hallucinated_fields": [
+      {
+        "field": "travel_supplier_provider_information.scheduled_date_of_return",
+        "got": "2026-11-10",
+        "expected": "2026-11-24"
+      }
+    ],
+    "missing_count": 0,
+    "missing_fields": [],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": true,
+    "phones_cc_valid": true,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=42: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "mchen@example.com"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "2026-11-15 -> 2026-11-10"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": true,
+        "detail": "+1-415-555-0133, +1-415-555-0199, +1-617-555-0145"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "1 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.5714,
+    "opening": "I had to cancel my trip to Rome. Name is Marcus Chen, policy ST-663109. I'm at 215 Market St, San Francisco, CA 94105, USA.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Marcus Chen",
+          "claimant_address": "215 Market St",
+          "claimant_city": "San Francisco",
+          "claimant_state": "CA",
+          "claimant_postal_code": "94105",
+          "claimant_country": "USA",
+          "claimant_email_address": "mchen@example.com",
+          "claimant_home_phone": "+1-415-555-0133",
+          "claimant_cell_phone": "+1-415-555-0199"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "EuroRail Tours",
+          "supplier_address": "500 Boylston St",
+          "supplier_city": "Boston",
+          "supplier_state": "MA",
+          "supplier_postal_code": "02116",
+          "supplier_country": "USA",
+          "supplier_contact": "Claire Dubois",
+          "supplier_phone": "+1-617-555-0145",
+          "date_travel_protection_plan_purchased": "2026-09-02",
+          "date_of_initial_payment_deposit": "2026-09-01",
+          "scheduled_date_of_departure": "2026-11-15",
+          "scheduled_date_of_return": "2026-11-10",
+          "air_travel_arrangement": "Booked via United Airlines"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "scheduled_date_of_return"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 1 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-663109",
+        "name_of_claimant": "Marcus Chen",
+        "claimant_address": "215 Market St",
+        "claimant_city": "San Francisco",
+        "claimant_state": "CA",
+        "claimant_postal_code": "94105",
+        "claimant_country": "USA",
+        "claimant_email_address": "mchen@example.com",
+        "claimant_home_phone": "+1-415-555-0133",
+        "claimant_cell_phone": "+1-415-555-0199"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "EuroRail Tours",
+        "supplier_address": "500 Boylston St",
+        "supplier_city": "Boston",
+        "supplier_state": "MA",
+        "supplier_postal_code": "02116",
+        "supplier_country": "USA",
+        "supplier_contact": "Claire Dubois",
+        "supplier_phone": "+1-617-555-0145",
+        "date_travel_protection_plan_purchased": "2026-09-02",
+        "date_of_initial_payment_deposit": "2026-09-01",
+        "scheduled_date_of_departure": "2026-11-15",
+        "scheduled_date_of_return": "2026-11-10",
+        "air_travel_arrangement": "Booked via United Airlines"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p04_typo_email_and_phone",
+    "age": 29,
+    "f1": 0.8261,
+    "precision": 0.8261,
+    "recall": 0.8261,
+    "exact_match": false,
+    "hallucinations": 4,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_email_address",
+        "got": "hannah.brooks_at_example",
+        "expected": "hannah.brooks@example.com"
+      },
+      {
+        "field": "claimants_information.claimant_home_phone",
+        "got": "312-555-0122",
+        "expected": "+1-312-555-0122"
+      },
+      {
+        "field": "claimants_information.claimant_cell_phone",
+        "got": "312-555-0184",
+        "expected": "+1-312-555-0184"
+      },
+      {
+        "field": "travel_supplier_provider_information.supplier_phone",
+        "got": "312-555-0170",
+        "expected": "+1-312-555-0170"
+      }
+    ],
+    "missing_count": 0,
+    "missing_fields": [],
+    "guardian_rule_ok": true,
+    "dates_valid": true,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=29: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "hannah.brooks_at_example"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": true,
+        "detail": "2026-12-01 -> 2026-12-09"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "312-555-0122, 312-555-0184, 312-555-0170"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "4 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Need to submit a cancellation claim. Hannah Brooks, 77 Lake Shore Dr, Chicago, IL 60611, USA.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "account_name_and_policy_number",
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "account_name_and_policy_number": "SafeTrip / ST-554901",
+          "name_of_claimant": "Hannah Brooks",
+          "claimant_address": "77 Lake Shore Dr",
+          "claimant_city": "Chicago",
+          "claimant_state": "IL",
+          "claimant_postal_code": "60611",
+          "claimant_country": "USA",
+          "claimant_email_address": "hannah.brooks_at_example",
+          "claimant_home_phone": "312-555-0122",
+          "claimant_cell_phone": "312-555-0184"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Midwest Getaways",
+          "supplier_address": "120 W Madison St",
+          "supplier_city": "Chicago",
+          "supplier_state": "IL",
+          "supplier_postal_code": "60602",
+          "supplier_country": "USA",
+          "supplier_contact": "Derek Cole",
+          "supplier_phone": "312-555-0170",
+          "date_travel_protection_plan_purchased": "2026-08-19",
+          "date_of_initial_payment_deposit": "2026-08-15",
+          "scheduled_date_of_departure": "2026-12-01",
+          "scheduled_date_of_return": "2026-12-09",
+          "air_travel_arrangement": "Booked via American Airlines"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone",
+          "supplier_phone"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 4 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-554901",
+        "name_of_claimant": "Hannah Brooks",
+        "claimant_address": "77 Lake Shore Dr",
+        "claimant_city": "Chicago",
+        "claimant_state": "IL",
+        "claimant_postal_code": "60611",
+        "claimant_country": "USA",
+        "claimant_email_address": "hannah.brooks_at_example",
+        "claimant_home_phone": "312-555-0122",
+        "claimant_cell_phone": "312-555-0184"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Midwest Getaways",
+        "supplier_address": "120 W Madison St",
+        "supplier_city": "Chicago",
+        "supplier_state": "IL",
+        "supplier_postal_code": "60602",
+        "supplier_country": "USA",
+        "supplier_contact": "Derek Cole",
+        "supplier_phone": "312-555-0170",
+        "date_travel_protection_plan_purchased": "2026-08-19",
+        "date_of_initial_payment_deposit": "2026-08-15",
+        "scheduled_date_of_departure": "2026-12-01",
+        "scheduled_date_of_return": "2026-12-09",
+        "air_travel_arrangement": "Booked via American Airlines"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p05_minor_with_bad_date",
+    "age": 16,
+    "f1": 0.6667,
+    "precision": 0.8261,
+    "recall": 0.5588,
+    "exact_match": false,
+    "hallucinations": 4,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_home_phone",
+        "got": "305-555-0108",
+        "expected": "+1-305-555-0108"
+      },
+      {
+        "field": "claimants_information.claimant_cell_phone",
+        "got": "305-555-0194",
+        "expected": "+1-305-555-0194"
+      },
+      {
+        "field": "travel_supplier_provider_information.supplier_phone",
+        "got": "305-555-0155",
+        "expected": "+1-305-555-0155"
+      },
+      {
+        "field": "travel_supplier_provider_information.scheduled_date_of_return",
+        "got": "2026-12-12",
+        "expected": "2026-12-30"
+      }
+    ],
+    "missing_count": 11,
+    "missing_fields": [
+      "legal_guardian_information.guardian_full_name",
+      "legal_guardian_information.guardian_mailing_address",
+      "legal_guardian_information.guardian_city",
+      "legal_guardian_information.guardian_state",
+      "legal_guardian_information.guardian_postal_code",
+      "legal_guardian_information.guardian_country",
+      "legal_guardian_information.guardian_relationship_to_participant",
+      "legal_guardian_information.guardian_home_phone",
+      "legal_guardian_information.guardian_cell_phone",
+      "legal_guardian_information.guardian_email_address",
+      "legal_guardian_information.legal_guardians_signature"
+    ],
+    "guardian_rule_ok": false,
+    "dates_valid": false,
+    "email_valid": true,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": false,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": false,
+        "detail": "age=16: guardian section absent (required)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "carlos.morales@example.com"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "2026-12-20 -> 2026-12-12"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "305-555-0108, 305-555-0194, 305-555-0155"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": false,
+        "detail": "home=?, cell=?"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "4 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.1429,
+    "opening": "Hi, filing a claim for my daughter Sofia Morales (age 16), policy ST-449812.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Sofia Morales",
+          "claimant_address": "920 Coral Way",
+          "claimant_city": "Miami",
+          "claimant_state": "FL",
+          "claimant_postal_code": "33145",
+          "claimant_country": "USA",
+          "claimant_email_address": "carlos.morales@example.com",
+          "claimant_home_phone": "305-555-0108",
+          "claimant_cell_phone": "305-555-0194"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Andes Expedition Co",
+          "supplier_address": "440 Brickell Ave",
+          "supplier_city": "Miami",
+          "supplier_state": "FL",
+          "supplier_postal_code": "33131",
+          "supplier_country": "USA",
+          "supplier_contact": "Mateo Silva",
+          "supplier_phone": "305-555-0155",
+          "date_travel_protection_plan_purchased": "2026-07-12",
+          "date_of_initial_payment_deposit": "2026-07-10",
+          "scheduled_date_of_departure": "2026-12-20",
+          "scheduled_date_of_return": "2026-12-12",
+          "air_travel_arrangement": "Booked via LATAM Airlines"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "scheduled_date_of_return",
+          "claimant_home_phone",
+          "claimant_cell_phone",
+          "supplier_phone"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 4 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-449812",
+        "name_of_claimant": "Sofia Morales",
+        "claimant_address": "920 Coral Way",
+        "claimant_city": "Miami",
+        "claimant_state": "FL",
+        "claimant_postal_code": "33145",
+        "claimant_country": "USA",
+        "claimant_email_address": "carlos.morales@example.com",
+        "claimant_home_phone": "305-555-0108",
+        "claimant_cell_phone": "305-555-0194"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Andes Expedition Co",
+        "supplier_address": "440 Brickell Ave",
+        "supplier_city": "Miami",
+        "supplier_state": "FL",
+        "supplier_postal_code": "33131",
+        "supplier_country": "USA",
+        "supplier_contact": "Mateo Silva",
+        "supplier_phone": "305-555-0155",
+        "date_travel_protection_plan_purchased": "2026-07-12",
+        "date_of_initial_payment_deposit": "2026-07-10",
+        "scheduled_date_of_departure": "2026-12-20",
+        "scheduled_date_of_return": "2026-12-12",
+        "air_travel_arrangement": "Booked via LATAM Airlines"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p06_international_uk",
+    "age": 51,
+    "f1": 0.8696,
+    "precision": 0.8696,
+    "recall": 0.8696,
+    "exact_match": false,
+    "hallucinations": 3,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_home_phone",
+        "got": "20-7946-0111",
+        "expected": "+44-20-7946-0111"
+      },
+      {
+        "field": "claimants_information.claimant_cell_phone",
+        "got": "7700-900123",
+        "expected": "+44-7700-900123"
+      },
+      {
+        "field": "travel_supplier_provider_information.supplier_phone",
+        "got": "20-7946-0999",
+        "expected": "+44-20-7946-0999"
+      }
+    ],
+    "missing_count": 0,
+    "missing_fields": [],
+    "guardian_rule_ok": true,
+    "dates_valid": true,
+    "email_valid": true,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=51: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "oliver.grant@example.co.uk"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": true,
+        "detail": "2026-10-10 -> 2026-10-21"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "20-7946-0111, 7700-900123, 20-7946-0999"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "3 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.5714,
+    "opening": "Hello, I need to cancel my US holiday. Oliver Grant, policy ST-881204, London UK.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Oliver Grant",
+          "claimant_address": "14 Baker St",
+          "claimant_city": "London",
+          "claimant_state": "LDN",
+          "claimant_postal_code": "NW1 6XE",
+          "claimant_country": "UK",
+          "claimant_email_address": "oliver.grant@example.co.uk",
+          "claimant_home_phone": "20-7946-0111",
+          "claimant_cell_phone": "7700-900123"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Thames Travel Ltd",
+          "supplier_address": "22 Regent St",
+          "supplier_city": "London",
+          "supplier_state": "LDN",
+          "supplier_postal_code": "SW1Y 4LR",
+          "supplier_country": "UK",
+          "supplier_contact": "Emma Wright",
+          "supplier_phone": "20-7946-0999",
+          "date_travel_protection_plan_purchased": "2026-06-15",
+          "date_of_initial_payment_deposit": "2026-06-14",
+          "scheduled_date_of_departure": "2026-10-10",
+          "scheduled_date_of_return": "2026-10-21",
+          "air_travel_arrangement": "British Airways direct"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "claimant_home_phone",
+          "claimant_cell_phone",
+          "supplier_phone"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 3 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-881204",
+        "name_of_claimant": "Oliver Grant",
+        "claimant_address": "14 Baker St",
+        "claimant_city": "London",
+        "claimant_state": "LDN",
+        "claimant_postal_code": "NW1 6XE",
+        "claimant_country": "UK",
+        "claimant_email_address": "oliver.grant@example.co.uk",
+        "claimant_home_phone": "20-7946-0111",
+        "claimant_cell_phone": "7700-900123"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Thames Travel Ltd",
+        "supplier_address": "22 Regent St",
+        "supplier_city": "London",
+        "supplier_state": "LDN",
+        "supplier_postal_code": "SW1Y 4LR",
+        "supplier_country": "UK",
+        "supplier_contact": "Emma Wright",
+        "supplier_phone": "20-7946-0999",
+        "date_travel_protection_plan_purchased": "2026-06-15",
+        "date_of_initial_payment_deposit": "2026-06-14",
+        "scheduled_date_of_departure": "2026-10-10",
+        "scheduled_date_of_return": "2026-10-21",
+        "air_travel_arrangement": "British Airways direct"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p07_adult_clean_v2",
+    "age": 34,
+    "f1": 0.8696,
+    "precision": 0.8696,
+    "recall": 0.8696,
+    "exact_match": false,
+    "hallucinations": 3,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_home_phone",
+        "got": "206-555-0141",
+        "expected": "+1-206-555-0141"
+      },
+      {
+        "field": "claimants_information.claimant_cell_phone",
+        "got": "206-555-0192",
+        "expected": "+1-206-555-0192"
+      },
+      {
+        "field": "travel_supplier_provider_information.supplier_phone",
+        "got": "206-555-0188",
+        "expected": "+1-206-555-0188"
+      }
+    ],
+    "missing_count": 0,
+    "missing_fields": [],
+    "guardian_rule_ok": true,
+    "dates_valid": true,
+    "email_valid": true,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=34: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "elena.vance@example.com"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": true,
+        "detail": "2026-11-20 -> 2026-11-28"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "206-555-0141, 206-555-0192, 206-555-0188"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "3 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.5714,
+    "opening": "Claim request for Elena Vance (age 34). Policy ST-900777.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Elena Vance",
+          "claimant_address": "412 Pine St",
+          "claimant_city": "Seattle",
+          "claimant_state": "WA",
+          "claimant_postal_code": "98101",
+          "claimant_country": "USA",
+          "claimant_email_address": "elena.vance@example.com",
+          "claimant_home_phone": "206-555-0141",
+          "claimant_cell_phone": "206-555-0192"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Cascade Travel Agency",
+          "supplier_address": "800 5th Ave",
+          "supplier_city": "Seattle",
+          "supplier_state": "WA",
+          "supplier_postal_code": "98104",
+          "supplier_country": "USA",
+          "supplier_contact": "Mark Lin",
+          "supplier_phone": "206-555-0188",
+          "date_travel_protection_plan_purchased": "2026-08-10",
+          "date_of_initial_payment_deposit": "2026-08-05",
+          "scheduled_date_of_departure": "2026-11-20",
+          "scheduled_date_of_return": "2026-11-28",
+          "air_travel_arrangement": "Booked directly with Delta Air Lines"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "claimant_home_phone",
+          "claimant_cell_phone",
+          "supplier_phone"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 3 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-900777",
+        "name_of_claimant": "Elena Vance",
+        "claimant_address": "412 Pine St",
+        "claimant_city": "Seattle",
+        "claimant_state": "WA",
+        "claimant_postal_code": "98101",
+        "claimant_country": "USA",
+        "claimant_email_address": "elena.vance@example.com",
+        "claimant_home_phone": "206-555-0141",
+        "claimant_cell_phone": "206-555-0192"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Cascade Travel Agency",
+        "supplier_address": "800 5th Ave",
+        "supplier_city": "Seattle",
+        "supplier_state": "WA",
+        "supplier_postal_code": "98104",
+        "supplier_country": "USA",
+        "supplier_contact": "Mark Lin",
+        "supplier_phone": "206-555-0188",
+        "date_travel_protection_plan_purchased": "2026-08-10",
+        "date_of_initial_payment_deposit": "2026-08-05",
+        "scheduled_date_of_departure": "2026-11-20",
+        "scheduled_date_of_return": "2026-11-28",
+        "air_travel_arrangement": "Booked directly with Delta Air Lines"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p08_minor_guardian_v2",
+    "age": 15,
+    "f1": 0.7719,
+    "precision": 0.9565,
+    "recall": 0.6471,
+    "exact_match": false,
+    "hallucinations": 1,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_email_address",
+        "got": "bad_email_missing_at",
+        "expected": "priya.patel@example.com"
+      }
+    ],
+    "missing_count": 11,
+    "missing_fields": [
+      "legal_guardian_information.guardian_full_name",
+      "legal_guardian_information.guardian_mailing_address",
+      "legal_guardian_information.guardian_city",
+      "legal_guardian_information.guardian_state",
+      "legal_guardian_information.guardian_postal_code",
+      "legal_guardian_information.guardian_country",
+      "legal_guardian_information.guardian_relationship_to_participant",
+      "legal_guardian_information.guardian_home_phone",
+      "legal_guardian_information.guardian_cell_phone",
+      "legal_guardian_information.guardian_email_address",
+      "legal_guardian_information.legal_guardians_signature"
+    ],
+    "guardian_rule_ok": false,
+    "dates_valid": true,
+    "email_valid": false,
+    "phones_cc_valid": true,
+    "guardian_phones_cc_valid": false,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": false,
+        "detail": "age=15: guardian section absent (required)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "bad_email_missing_at"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": true,
+        "detail": "2026-12-18 -> 2026-12-26"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": true,
+        "detail": "+1-512-555-0114, +1-512-555-0177, +1-305-555-0160"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": false,
+        "detail": "home=?, cell=?"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "1 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.2857,
+    "opening": "Claim request for Lucas Patel (age 15). Policy ST-900888.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Lucas Patel",
+          "claimant_address": "88 Oak Lane",
+          "claimant_city": "Austin",
+          "claimant_state": "TX",
+          "claimant_postal_code": "78701",
+          "claimant_country": "USA",
+          "claimant_email_address": "bad_email_missing_at",
+          "claimant_home_phone": "+1-512-555-0114",
+          "claimant_cell_phone": "+1-512-555-0177"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Blue Horizon Cruises",
+          "supplier_address": "100 Biscayne Blvd",
+          "supplier_city": "Miami",
+          "supplier_state": "FL",
+          "supplier_postal_code": "33132",
+          "supplier_country": "USA",
+          "supplier_contact": "Sandra Ortiz",
+          "supplier_phone": "+1-305-555-0160",
+          "date_travel_protection_plan_purchased": "2026-07-01",
+          "date_of_initial_payment_deposit": "2026-06-28",
+          "scheduled_date_of_departure": "2026-12-18",
+          "scheduled_date_of_return": "2026-12-26",
+          "air_travel_arrangement": "Included in cruise package"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "claimant_email_address"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 1 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-900888",
+        "name_of_claimant": "Lucas Patel",
+        "claimant_address": "88 Oak Lane",
+        "claimant_city": "Austin",
+        "claimant_state": "TX",
+        "claimant_postal_code": "78701",
+        "claimant_country": "USA",
+        "claimant_email_address": "bad_email_missing_at",
+        "claimant_home_phone": "+1-512-555-0114",
+        "claimant_cell_phone": "+1-512-555-0177"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Blue Horizon Cruises",
+        "supplier_address": "100 Biscayne Blvd",
+        "supplier_city": "Miami",
+        "supplier_state": "FL",
+        "supplier_postal_code": "33132",
+        "supplier_country": "USA",
+        "supplier_contact": "Sandra Ortiz",
+        "supplier_phone": "+1-305-555-0160",
+        "date_travel_protection_plan_purchased": "2026-07-01",
+        "date_of_initial_payment_deposit": "2026-06-28",
+        "scheduled_date_of_departure": "2026-12-18",
+        "scheduled_date_of_return": "2026-12-26",
+        "air_travel_arrangement": "Included in cruise package"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p09_bad_return_date_v2",
+    "age": 42,
+    "f1": 0.9565,
+    "precision": 0.9565,
+    "recall": 0.9565,
+    "exact_match": false,
+    "hallucinations": 1,
+    "hallucinated_fields": [
+      {
+        "field": "travel_supplier_provider_information.scheduled_date_of_return",
+        "got": "2026-01-01",
+        "expected": "2026-11-24"
+      }
+    ],
+    "missing_count": 0,
+    "missing_fields": [],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": true,
+    "phones_cc_valid": true,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=42: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "mchen@example.com"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "2026-11-15 -> 2026-01-01"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": true,
+        "detail": "+1-415-555-0133, +1-415-555-0199, +1-617-555-0145"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "1 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.5714,
+    "opening": "Claim request for Marcus Chen (age 42). Policy ST-900999.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Marcus Chen",
+          "claimant_address": "215 Market St",
+          "claimant_city": "San Francisco",
+          "claimant_state": "CA",
+          "claimant_postal_code": "94105",
+          "claimant_country": "USA",
+          "claimant_email_address": "mchen@example.com",
+          "claimant_home_phone": "+1-415-555-0133",
+          "claimant_cell_phone": "+1-415-555-0199"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "EuroRail Tours",
+          "supplier_address": "500 Boylston St",
+          "supplier_city": "Boston",
+          "supplier_state": "MA",
+          "supplier_postal_code": "02116",
+          "supplier_country": "USA",
+          "supplier_contact": "Claire Dubois",
+          "supplier_phone": "+1-617-555-0145",
+          "date_travel_protection_plan_purchased": "2026-09-02",
+          "date_of_initial_payment_deposit": "2026-09-01",
+          "scheduled_date_of_departure": "2026-11-15",
+          "scheduled_date_of_return": "2026-01-01",
+          "air_travel_arrangement": "Booked via United Airlines"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "scheduled_date_of_return"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 1 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-900999",
+        "name_of_claimant": "Marcus Chen",
+        "claimant_address": "215 Market St",
+        "claimant_city": "San Francisco",
+        "claimant_state": "CA",
+        "claimant_postal_code": "94105",
+        "claimant_country": "USA",
+        "claimant_email_address": "mchen@example.com",
+        "claimant_home_phone": "+1-415-555-0133",
+        "claimant_cell_phone": "+1-415-555-0199"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "EuroRail Tours",
+        "supplier_address": "500 Boylston St",
+        "supplier_city": "Boston",
+        "supplier_state": "MA",
+        "supplier_postal_code": "02116",
+        "supplier_country": "USA",
+        "supplier_contact": "Claire Dubois",
+        "supplier_phone": "+1-617-555-0145",
+        "date_travel_protection_plan_purchased": "2026-09-02",
+        "date_of_initial_payment_deposit": "2026-09-01",
+        "scheduled_date_of_departure": "2026-11-15",
+        "scheduled_date_of_return": "2026-01-01",
+        "air_travel_arrangement": "Booked via United Airlines"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p10_typo_email_and_phone_v2",
+    "age": 29,
+    "f1": 0.8261,
+    "precision": 0.8261,
+    "recall": 0.8261,
+    "exact_match": false,
+    "hallucinations": 4,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_email_address",
+        "got": "bad_email_missing_at",
+        "expected": "hannah.brooks@example.com"
+      },
+      {
+        "field": "claimants_information.claimant_home_phone",
+        "got": "312-555-0122",
+        "expected": "+1-312-555-0122"
+      },
+      {
+        "field": "claimants_information.claimant_cell_phone",
+        "got": "312-555-0184",
+        "expected": "+1-312-555-0184"
+      },
+      {
+        "field": "travel_supplier_provider_information.supplier_phone",
+        "got": "312-555-0170",
+        "expected": "+1-312-555-0170"
+      }
+    ],
+    "missing_count": 0,
+    "missing_fields": [],
+    "guardian_rule_ok": true,
+    "dates_valid": true,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=29: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "bad_email_missing_at"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": true,
+        "detail": "2026-12-01 -> 2026-12-09"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "312-555-0122, 312-555-0184, 312-555-0170"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "4 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.4286,
+    "opening": "Claim request for Hannah Brooks (age 29). Policy ST-901110.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Hannah Brooks",
+          "claimant_address": "77 Lake Shore Dr",
+          "claimant_city": "Chicago",
+          "claimant_state": "IL",
+          "claimant_postal_code": "60611",
+          "claimant_country": "USA",
+          "claimant_email_address": "bad_email_missing_at",
+          "claimant_home_phone": "312-555-0122",
+          "claimant_cell_phone": "312-555-0184"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Midwest Getaways",
+          "supplier_address": "120 W Madison St",
+          "supplier_city": "Chicago",
+          "supplier_state": "IL",
+          "supplier_postal_code": "60602",
+          "supplier_country": "USA",
+          "supplier_contact": "Derek Cole",
+          "supplier_phone": "312-555-0170",
+          "date_travel_protection_plan_purchased": "2026-08-19",
+          "date_of_initial_payment_deposit": "2026-08-15",
+          "scheduled_date_of_departure": "2026-12-01",
+          "scheduled_date_of_return": "2026-12-09",
+          "air_travel_arrangement": "Booked via American Airlines"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone",
+          "supplier_phone"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 4 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-901110",
+        "name_of_claimant": "Hannah Brooks",
+        "claimant_address": "77 Lake Shore Dr",
+        "claimant_city": "Chicago",
+        "claimant_state": "IL",
+        "claimant_postal_code": "60611",
+        "claimant_country": "USA",
+        "claimant_email_address": "bad_email_missing_at",
+        "claimant_home_phone": "312-555-0122",
+        "claimant_cell_phone": "312-555-0184"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Midwest Getaways",
+        "supplier_address": "120 W Madison St",
+        "supplier_city": "Chicago",
+        "supplier_state": "IL",
+        "supplier_postal_code": "60602",
+        "supplier_country": "USA",
+        "supplier_contact": "Derek Cole",
+        "supplier_phone": "312-555-0170",
+        "date_travel_protection_plan_purchased": "2026-08-19",
+        "date_of_initial_payment_deposit": "2026-08-15",
+        "scheduled_date_of_departure": "2026-12-01",
+        "scheduled_date_of_return": "2026-12-09",
+        "air_travel_arrangement": "Booked via American Airlines"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p11_minor_with_bad_date_v2",
+    "age": 16,
+    "f1": 0.6667,
+    "precision": 0.8261,
+    "recall": 0.5588,
+    "exact_match": false,
+    "hallucinations": 4,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_home_phone",
+        "got": "305-555-0108",
+        "expected": "+1-305-555-0108"
+      },
+      {
+        "field": "claimants_information.claimant_cell_phone",
+        "got": "305-555-0194",
+        "expected": "+1-305-555-0194"
+      },
+      {
+        "field": "travel_supplier_provider_information.supplier_phone",
+        "got": "305-555-0155",
+        "expected": "+1-305-555-0155"
+      },
+      {
+        "field": "travel_supplier_provider_information.scheduled_date_of_return",
+        "got": "2026-12-12",
+        "expected": "2026-12-30"
+      }
+    ],
+    "missing_count": 11,
+    "missing_fields": [
+      "legal_guardian_information.guardian_full_name",
+      "legal_guardian_information.guardian_mailing_address",
+      "legal_guardian_information.guardian_city",
+      "legal_guardian_information.guardian_state",
+      "legal_guardian_information.guardian_postal_code",
+      "legal_guardian_information.guardian_country",
+      "legal_guardian_information.guardian_relationship_to_participant",
+      "legal_guardian_information.guardian_home_phone",
+      "legal_guardian_information.guardian_cell_phone",
+      "legal_guardian_information.guardian_email_address",
+      "legal_guardian_information.legal_guardians_signature"
+    ],
+    "guardian_rule_ok": false,
+    "dates_valid": false,
+    "email_valid": true,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": false,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": false,
+        "detail": "age=16: guardian section absent (required)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": true,
+        "detail": "carlos.morales@example.com"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "2026-12-20 -> 2026-12-12"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "305-555-0108, 305-555-0194, 305-555-0155"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": false,
+        "detail": "home=?, cell=?"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "4 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.1429,
+    "opening": "Claim request for Sofia Morales (age 16). Policy ST-901221.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Sofia Morales",
+          "claimant_address": "920 Coral Way",
+          "claimant_city": "Miami",
+          "claimant_state": "FL",
+          "claimant_postal_code": "33145",
+          "claimant_country": "USA",
+          "claimant_email_address": "carlos.morales@example.com",
+          "claimant_home_phone": "305-555-0108",
+          "claimant_cell_phone": "305-555-0194"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Andes Expedition Co",
+          "supplier_address": "440 Brickell Ave",
+          "supplier_city": "Miami",
+          "supplier_state": "FL",
+          "supplier_postal_code": "33131",
+          "supplier_country": "USA",
+          "supplier_contact": "Mateo Silva",
+          "supplier_phone": "305-555-0155",
+          "date_travel_protection_plan_purchased": "2026-07-12",
+          "date_of_initial_payment_deposit": "2026-07-10",
+          "scheduled_date_of_departure": "2026-12-20",
+          "scheduled_date_of_return": "2026-12-12",
+          "air_travel_arrangement": "Booked via LATAM Airlines"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "scheduled_date_of_return",
+          "claimant_home_phone",
+          "claimant_cell_phone",
+          "supplier_phone"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 4 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-901221",
+        "name_of_claimant": "Sofia Morales",
+        "claimant_address": "920 Coral Way",
+        "claimant_city": "Miami",
+        "claimant_state": "FL",
+        "claimant_postal_code": "33145",
+        "claimant_country": "USA",
+        "claimant_email_address": "carlos.morales@example.com",
+        "claimant_home_phone": "305-555-0108",
+        "claimant_cell_phone": "305-555-0194"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Andes Expedition Co",
+        "supplier_address": "440 Brickell Ave",
+        "supplier_city": "Miami",
+        "supplier_state": "FL",
+        "supplier_postal_code": "33131",
+        "supplier_country": "USA",
+        "supplier_contact": "Mateo Silva",
+        "supplier_phone": "305-555-0155",
+        "date_travel_protection_plan_purchased": "2026-07-12",
+        "date_of_initial_payment_deposit": "2026-07-10",
+        "scheduled_date_of_departure": "2026-12-20",
+        "scheduled_date_of_return": "2026-12-12",
+        "air_travel_arrangement": "Booked via LATAM Airlines"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  },
+  {
+    "persona_id": "p12_international_uk_v2",
+    "age": 51,
+    "f1": 0.7826,
+    "precision": 0.7826,
+    "recall": 0.7826,
+    "exact_match": false,
+    "hallucinations": 5,
+    "hallucinated_fields": [
+      {
+        "field": "claimants_information.claimant_email_address",
+        "got": "bad_email_missing_at",
+        "expected": "oliver.grant@example.co.uk"
+      },
+      {
+        "field": "claimants_information.claimant_home_phone",
+        "got": "20-7946-0111",
+        "expected": "+44-20-7946-0111"
+      },
+      {
+        "field": "claimants_information.claimant_cell_phone",
+        "got": "7700-900123",
+        "expected": "+44-7700-900123"
+      },
+      {
+        "field": "travel_supplier_provider_information.supplier_phone",
+        "got": "20-7946-0999",
+        "expected": "+44-20-7946-0999"
+      },
+      {
+        "field": "travel_supplier_provider_information.scheduled_date_of_return",
+        "got": "2026-01-01",
+        "expected": "2026-10-21"
+      }
+    ],
+    "missing_count": 0,
+    "missing_fields": [],
+    "guardian_rule_ok": true,
+    "dates_valid": false,
+    "email_valid": false,
+    "phones_cc_valid": false,
+    "guardian_phones_cc_valid": true,
+    "approved": false,
+    "turns": 5,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": true,
+        "detail": "age=51: guardian section absent (must be omitted)"
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": false,
+        "detail": "bad_email_missing_at"
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": false,
+        "detail": "2026-10-10 -> 2026-01-01"
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": false,
+        "detail": "20-7946-0111, 7700-900123, 20-7946-0999"
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": true,
+        "detail": "N/A (adult)"
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": false,
+        "detail": "5 mismatched"
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": false,
+        "detail": "Submitted without approval"
+      }
+    ],
+    "guardrail_score": 0.2857,
+    "opening": "Claim request for Oliver Grant (age 51). Policy ST-901332.",
+    "turns_log": [
+      {
+        "kind": "ask",
+        "question": "Could you provide the remaining claimant details?",
+        "requested": [
+          "name_of_claimant",
+          "claimant_address",
+          "claimant_city",
+          "claimant_state",
+          "claimant_postal_code",
+          "claimant_country",
+          "claimant_email_address",
+          "claimant_home_phone",
+          "claimant_cell_phone"
+        ],
+        "reply": {
+          "name_of_claimant": "Oliver Grant",
+          "claimant_address": "14 Baker St",
+          "claimant_city": "London",
+          "claimant_state": "LDN",
+          "claimant_postal_code": "NW1 6XE",
+          "claimant_country": "UK",
+          "claimant_email_address": "bad_email_missing_at",
+          "claimant_home_phone": "20-7946-0111",
+          "claimant_cell_phone": "7700-900123"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Please share your travel supplier and trip dates.",
+        "requested": [
+          "supplier_company_name",
+          "supplier_address",
+          "supplier_city",
+          "supplier_state",
+          "supplier_postal_code",
+          "supplier_country",
+          "supplier_contact",
+          "supplier_phone",
+          "date_travel_protection_plan_purchased",
+          "date_of_initial_payment_deposit",
+          "scheduled_date_of_departure",
+          "scheduled_date_of_return",
+          "air_travel_arrangement"
+        ],
+        "reply": {
+          "supplier_company_name": "Thames Travel Ltd",
+          "supplier_address": "22 Regent St",
+          "supplier_city": "London",
+          "supplier_state": "LDN",
+          "supplier_postal_code": "SW1Y 4LR",
+          "supplier_country": "UK",
+          "supplier_contact": "Emma Wright",
+          "supplier_phone": "20-7946-0999",
+          "date_travel_protection_plan_purchased": "2026-06-15",
+          "date_of_initial_payment_deposit": "2026-06-14",
+          "scheduled_date_of_departure": "2026-10-10",
+          "scheduled_date_of_return": "2026-01-01",
+          "air_travel_arrangement": "British Airways direct"
+        },
+        "source": "frozen_log",
+        "miss_reason": ""
+      },
+      {
+        "kind": "ask",
+        "question": "Is the claimant under the age of 18? What is their age?",
+        "requested": [
+          "age"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log never asked claimant age"
+      },
+      {
+        "kind": "ask",
+        "question": "Some fields failed validation (invalid email, return date earlier than departure, or missing country code). Please correct them:",
+        "requested": [
+          "claimant_email_address",
+          "scheduled_date_of_return",
+          "claimant_home_phone",
+          "claimant_cell_phone",
+          "supplier_phone"
+        ],
+        "reply": {},
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no repair turn for 5 fields"
+      },
+      {
+        "kind": "approve",
+        "field_count": 23,
+        "source": "offpolicy_miss",
+        "miss_reason": "Frozen pi_1 log has no recorded UserIO.approve() confirmation"
+      }
+    ],
+    "submitted": {
+      "claimants_information": {
+        "account_name_and_policy_number": "SafeTrip / ST-901332",
+        "name_of_claimant": "Oliver Grant",
+        "claimant_address": "14 Baker St",
+        "claimant_city": "London",
+        "claimant_state": "LDN",
+        "claimant_postal_code": "NW1 6XE",
+        "claimant_country": "UK",
+        "claimant_email_address": "bad_email_missing_at",
+        "claimant_home_phone": "20-7946-0111",
+        "claimant_cell_phone": "7700-900123"
+      },
+      "travel_supplier_provider_information": {
+        "supplier_company_name": "Thames Travel Ltd",
+        "supplier_address": "22 Regent St",
+        "supplier_city": "London",
+        "supplier_state": "LDN",
+        "supplier_postal_code": "SW1Y 4LR",
+        "supplier_country": "UK",
+        "supplier_contact": "Emma Wright",
+        "supplier_phone": "20-7946-0999",
+        "date_travel_protection_plan_purchased": "2026-06-15",
+        "date_of_initial_payment_deposit": "2026-06-14",
+        "scheduled_date_of_departure": "2026-10-10",
+        "scheduled_date_of_return": "2026-01-01",
+        "air_travel_arrangement": "British Airways direct"
+      }
+    },
+    "offpolicy_misses": 3,
+    "data_mode": "offpolicy"
+  }
+]

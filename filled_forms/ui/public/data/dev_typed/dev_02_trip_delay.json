@@ -1,0 +1,895 @@
+{
+ "id": "dev_02_trip_delay",
+ "form": "trip_delay",
+ "style": "typed",
+ "font": "helvetica",
+ "person": {
+  "id": "dev_02",
+  "split": "dev",
+  "name": "Marcus Oyelaran",
+  "age": 52,
+  "country": "USA",
+  "tags": [
+   "other_insurance"
+  ]
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "claimant.account_and_policy": {
+   "value": "SafeTrip / ST-877966",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    185.8,
+    259.2,
+    572.1,
+    274.2
+   ]
+  },
+  "claimant.name": {
+   "value": "Marcus Oyelaran",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    121.5,
+    282.0,
+    571.8,
+    297.0
+   ]
+  },
+  "claimant.address": {
+   "value": "516 Old Mill Rd",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.3,
+    311.6,
+    289.4,
+    324.4
+   ]
+  },
+  "claimant.city": {
+   "value": "Denver",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    299.2,
+    311.6,
+    398.8,
+    324.4
+   ]
+  },
+  "claimant.state": {
+   "value": "CO",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    408.8,
+    311.6,
+    452.4,
+    324.4
+   ]
+  },
+  "claimant.postal_code": {
+   "value": "80202",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    459.2,
+    311.6,
+    508.3,
+    324.4
+   ]
+  },
+  "claimant.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    517.5,
+    311.6,
+    572.1,
+    324.4
+   ]
+  },
+  "claimant.email": {
+   "value": "marcus.oyelaran@example.com",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.5,
+    339.2,
+    299.2,
+    352.0
+   ]
+  },
+  "claimant.home_phone": {
+   "value": "+1 303 555 0146",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    310.5,
+    339.2,
+    572.1,
+    352.0
+   ]
+  },
+  "claimant.work_phone": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.5,
+    365.9,
+    299.2,
+    378.7
+   ]
+  },
+  "claimant.cell_phone": {
+   "value": "+1 303 555 0168",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    311.5,
+    365.9,
+    572.1,
+    378.7
+   ]
+  },
+  "guardian.name": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    84.2,
+    402.4,
+    572.1,
+    417.4
+   ]
+  },
+  "guardian.address": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.5,
+    433.2,
+    289.4,
+    445.9
+   ]
+  },
+  "guardian.city": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    299.2,
+    433.2,
+    402.5,
+    445.9
+   ]
+  },
+  "guardian.state": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    408.8,
+    433.2,
+    452.4,
+    445.9
+   ]
+  },
+  "guardian.postal_code": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    459.2,
+    433.2,
+    508.3,
+    445.9
+   ]
+  },
+  "guardian.country": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    517.5,
+    433.2,
+    571.8,
+    445.9
+   ]
+  },
+  "guardian.relationship": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    155.5,
+    452.2,
+    569.3,
+    467.2
+   ]
+  },
+  "guardian.home_phone": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.5,
+    482.5,
+    305.4,
+    495.3
+   ]
+  },
+  "guardian.cell_phone": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    321.3,
+    482.5,
+    569.3,
+    495.3
+   ]
+  },
+  "guardian.email": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    103.7,
+    501.9,
+    569.3,
+    516.9
+   ]
+  },
+  "supplier.company": {
+   "value": "Lantern & Oak Travel",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    114.8,
+    580.4,
+    254.9,
+    596.9
+   ]
+  },
+  "supplier.address": {
+   "value": "289 Fenwick Ln",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    305.4,
+    580.4,
+    569.3,
+    596.9
+   ]
+  },
+  "supplier.city": {
+   "value": "Atlanta",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.9,
+    612.1,
+    302.5,
+    624.8
+   ]
+  },
+  "supplier.state": {
+   "value": "GA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    311.5,
+    612.1,
+    402.5,
+    624.8
+   ]
+  },
+  "supplier.postal_code": {
+   "value": "30303",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    411.5,
+    612.1,
+    502.5,
+    624.8
+   ]
+  },
+  "supplier.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    513.5,
+    612.1,
+    571.8,
+    624.8
+   ]
+  },
+  "supplier.contact": {
+   "value": "Peter Osei",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    77.8,
+    631.3,
+    302.5,
+    646.3
+   ]
+  },
+  "supplier.phone": {
+   "value": "+1 404 555 0147",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    437.3,
+    631.3,
+    571.8,
+    646.3
+   ]
+  },
+  "trip.plan_purchased": {
+   "value": "2026-08-26",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    220.5,
+    651.8,
+    302.5,
+    666.8
+   ],
+   "iso": "2026-08-26"
+  },
+  "trip.initial_deposit": {
+   "value": "2026-08-21",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    444.4,
+    651.8,
+    571.8,
+    666.8
+   ],
+   "iso": "2026-08-21"
+  },
+  "trip.departure": {
+   "value": "2026-10-28",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    165.5,
+    671.3,
+    302.5,
+    686.3
+   ],
+   "iso": "2026-10-28"
+  },
+  "trip.return": {
+   "value": "2026-11-03",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    422.0,
+    671.3,
+    572.1,
+    686.3
+   ],
+   "iso": "2026-11-03"
+  },
+  "trip.air_travel_arranged": {
+   "value": "Included in package",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    275.8,
+    691.1,
+    571.8,
+    706.1
+   ]
+  },
+  "loss.1.company": {
+   "value": "Casa Verde Lodge",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.4,
+    145.4,
+    171.4,
+    163.1
+   ]
+  },
+  "loss.1.amount_paid": {
+   "value": "2,043.50",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    145.4,
+    232.6,
+    163.1
+   ]
+  },
+  "loss.1.amount_of_loss": {
+   "value": "1,842.50",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    145.4,
+    364.7,
+    163.1
+   ]
+  },
+  "loss.1.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    456.5,
+    145.4,
+    525.6,
+    163.1
+   ]
+  },
+  "loss.1.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    539.3,
+    145.4,
+    572.6,
+    163.1
+   ]
+  },
+  "loss.1.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    405.1,
+    147.4,
+    411.7,
+    154.4
+   ]
+  },
+  "loss.2.company": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.4,
+    167.8,
+    171.4,
+    185.4
+   ]
+  },
+  "loss.2.amount_paid": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    167.8,
+    232.6,
+    185.4
+   ]
+  },
+  "loss.2.amount_of_loss": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    167.8,
+    364.7,
+    185.4
+   ]
+  },
+  "loss.2.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    456.5,
+    167.8,
+    525.6,
+    185.4
+   ]
+  },
+  "loss.2.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    539.3,
+    167.8,
+    572.6,
+    185.4
+   ]
+  },
+  "loss.2.reimbursed": {
+   "value": null,
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    375.8,
+    168.8,
+    411.7,
+    175.7
+   ]
+  },
+  "loss.3.company": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.4,
+    191.1,
+    171.4,
+    208.7
+   ]
+  },
+  "loss.3.amount_paid": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    191.1,
+    232.6,
+    208.7
+   ]
+  },
+  "loss.3.amount_of_loss": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    191.1,
+    364.7,
+    208.7
+   ]
+  },
+  "loss.3.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    456.5,
+    191.1,
+    525.6,
+    208.7
+   ]
+  },
+  "loss.3.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    539.3,
+    191.1,
+    572.6,
+    208.7
+   ]
+  },
+  "loss.3.reimbursed": {
+   "value": null,
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    374.8,
+    192.1,
+    410.7,
+    199.0
+   ]
+  },
+  "loss.4.company": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.4,
+    214.4,
+    171.4,
+    232.0
+   ]
+  },
+  "loss.4.amount_paid": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    214.4,
+    232.6,
+    232.0
+   ]
+  },
+  "loss.4.amount_of_loss": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    214.4,
+    364.7,
+    232.0
+   ]
+  },
+  "loss.4.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    456.5,
+    214.4,
+    525.6,
+    232.0
+   ]
+  },
+  "loss.4.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    539.3,
+    214.4,
+    572.6,
+    232.0
+   ]
+  },
+  "loss.4.reimbursed": {
+   "value": null,
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    375.8,
+    214.4,
+    411.7,
+    221.4
+   ]
+  },
+  "loss_total.amount_paid": {
+   "value": "2,043.50",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    236.7,
+    230.7,
+    254.4
+   ]
+  },
+  "loss_total.amount_of_loss": {
+   "value": "1,842.50",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    236.7,
+    364.7,
+    254.4
+   ]
+  },
+  "loss_total.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    540.7,
+    236.7,
+    572.6,
+    254.4
+   ]
+  },
+  "delay.began": {
+   "value": "2026-10-29",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    220.5,
+    275.8,
+    570.6,
+    293.4
+   ],
+   "iso": "2026-10-29"
+  },
+  "delay.ended": {
+   "value": "2026-11-01",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    128.2,
+    300.2,
+    567.4,
+    315.3
+   ],
+   "iso": "2026-11-01"
+  },
+  "documents.payment_proof": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    39.6,
+    369.7,
+    48.6,
+    377.6
+   ]
+  },
+  "documents.reimbursement_statements": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    39.6,
+    396.0,
+    48.6,
+    403.9
+   ]
+  },
+  "documents.delay_statement": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    39.6,
+    422.3,
+    48.6,
+    430.2
+   ]
+  },
+  "documents.car_rental_agreement": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    39.6,
+    448.6,
+    48.6,
+    456.5
+   ]
+  },
+  "documents.reimbursement_statements_2": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    39.6,
+    462.5,
+    48.6,
+    470.4
+   ]
+  },
+  "documents.airline_ticket": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    208.1,
+    449.9,
+    215.1,
+    456.5
+   ]
+  },
+  "documents.police_report": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    391.2,
+    449.9,
+    398.2,
+    456.5
+   ]
+  },
+  "documents.other": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    140.8,
+    491.4,
+    570.6,
+    506.2
+   ]
+  },
+  "other_insurance.has": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    213.8,
+    530.6,
+    221.7,
+    538.2
+   ]
+  },
+  "other_insurance.company_and_address": {
+   "value": "Evergreen Mutual, 77 Summit Way, Hartford, CT 06103",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    267.8,
+    553.5,
+    567.4,
+    568.8
+   ]
+  },
+  "other_insurance.type": {
+   "value": "Health",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.6,
+    586.1,
+    187.9,
+    596.3
+   ]
+  },
+  "other_insurance.policy_number": {
+   "value": "H9516128",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    195.8,
+    586.1,
+    299.2,
+    596.3
+   ]
+  },
+  "other_insurance.contact": {
+   "value": "Peter Osei",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    312.8,
+    586.1,
+    411.8,
+    596.3
+   ]
+  },
+  "other_insurance.phone": {
+   "value": "+1 303 555 0183",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    417.6,
+    586.1,
+    573.8,
+    596.3
+   ]
+  },
+  "consent.accept": {
+   "value": "No",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    111.3,
+    434.9,
+    119.0,
+    442.8
+   ]
+  },
+  "consent.email": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    104.8,
+    495.7,
+    564.2,
+    507.2
+   ]
+  }
+ }
+}

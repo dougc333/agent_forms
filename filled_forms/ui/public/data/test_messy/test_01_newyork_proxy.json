@@ -1,0 +1,265 @@
+{
+ "id": "test_01_newyork_proxy",
+ "form": "newyork_proxy",
+ "style": "messy",
+ "font": "roboto-condensed",
+ "person": {
+  "id": "test_01",
+  "split": "test",
+  "name": "Naomi Bellweather",
+  "age": 45,
+  "country": "USA",
+  "tags": []
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "patient.name": {
+   "value": "Naomi Bellweather",
+   "kind": "text",
+   "page": 7,
+   "box": [
+    78.1,
+    72.8,
+    564.7,
+    94.8
+   ]
+  },
+  "agent.name": {
+   "value": "Alma Reed",
+   "kind": "text",
+   "page": 7,
+   "box": [
+    151.5,
+    96.0,
+    565.3,
+    118.0
+   ]
+  },
+  "agent.address": {
+   "value": "920 Orchard Terrace, Apartment 32, Chicago, IL 60601, telephone +1 716 555 0160, evenings and weekends only",
+   "kind": "text",
+   "page": 7,
+   "box": [
+    68.4,
+    128.8,
+    565.2,
+    170.9
+   ]
+  },
+  "alternate.name": {
+   "value": null,
+   "kind": "text",
+   "page": 7,
+   "box": [
+    159.0,
+    265.4,
+    564.9,
+    284.2
+   ]
+  },
+  "alternate.address": {
+   "value": null,
+   "kind": "text",
+   "page": 7,
+   "box": [
+    68.4,
+    294.6,
+    565.2,
+    337.7
+   ]
+  },
+  "proxy.expires": {
+   "value": null,
+   "kind": "text",
+   "page": 7,
+   "box": [
+    68.7,
+    428.1,
+    565.5,
+    467.7
+   ]
+  },
+  "proxy.limits": {
+   "value": null,
+   "kind": "text",
+   "page": 7,
+   "box": [
+    68.4,
+    567.2,
+    562.6,
+    606.7
+   ]
+  },
+  "signer.name": {
+   "value": "Naomi Bellweather",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    130.7,
+    59.4,
+    566.4,
+    81.4
+   ]
+  },
+  "signer.date": {
+   "value": "06/07/2026",
+   "kind": "date",
+   "page": 8,
+   "box": [
+    464.7,
+    81.1,
+    565.7,
+    103.1
+   ],
+   "iso": "2026-06-07"
+  },
+  "signer.address": {
+   "value": "574 St. Brigid's Close, Buffalo, NY, 14202, Apartment 14B, care of the front desk, see the attached letter, and please call me in the morning if anything is not clear",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    141.3,
+    101.2,
+    564.9,
+    123.2
+   ],
+   "too_long": "below"
+  },
+  "donation.any": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 8,
+   "box": [
+    68.4,
+    195.1,
+    78.0,
+    205.9
+   ]
+  },
+  "donation.following": {
+   "value": null,
+   "kind": "check",
+   "page": 8,
+   "box": [
+    68.2,
+    215.9,
+    79.0,
+    226.7
+   ]
+  },
+  "donation.following_text": {
+   "value": null,
+   "kind": "text",
+   "page": 8,
+   "box": [
+    84.3,
+    223.4,
+    565.2,
+    245.4
+   ]
+  },
+  "donation.limited": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 8,
+   "box": [
+    68.4,
+    255.5,
+    78.4,
+    266.3
+   ]
+  },
+  "donation.limits_text": {
+   "value": "For transplant only",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    142.5,
+    244.5,
+    564.7,
+    266.5
+   ]
+  },
+  "donation.date": {
+   "value": "06/07/2026",
+   "kind": "date",
+   "page": 8,
+   "box": [
+    435.0,
+    313.6,
+    564.4,
+    335.6
+   ],
+   "iso": "2026-06-07"
+  },
+  "witness_1.date": {
+   "value": "06/07/2026",
+   "kind": "date",
+   "page": 8,
+   "box": [
+    96.6,
+    444.2,
+    288.5,
+    466.2
+   ],
+   "iso": "2026-06-07"
+  },
+  "witness_1.name": {
+   "value": "Tessa Crane",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    138.0,
+    466.4,
+    562.4,
+    487.4
+   ]
+  },
+  "witness_1.address": {
+   "value": "186 Orchard Terrace, Apartment 34, Building B, Buffalo, NY 14202, near the public library on Kestrel Way, ring twice",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    114.9,
+    505.5,
+    564.9,
+    549.2
+   ]
+  },
+  "witness_2.date": {
+   "value": "06/07/2026",
+   "kind": "date",
+   "page": 8,
+   "box": [
+    96.0,
+    567.5,
+    288.9,
+    589.5
+   ],
+   "iso": "2026-06-07"
+  },
+  "witness_2.name": {
+   "value": "Conrad Pike",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    137.1,
+    589.0,
+    564.9,
+    609.2
+   ]
+  },
+  "witness_2.address": {
+   "value": "354 Sycamore Blvd, Apartment 12, Building A, Buffalo, NY 14202, near the public library on Kestrel Way, ring twice",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    115.2,
+    628.1,
+    564.3,
+    671.0
+   ]
+  }
+ }
+}

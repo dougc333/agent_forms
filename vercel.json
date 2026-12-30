@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "bash vercel-build.sh",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/specs", "destination": "/api/specs.json" },
+    { "source": "/api/review", "destination": "/api/review.json" },
+    { "source": "/((?!api/|assets/|data/|answers/|replay/|forms/|saved/|EXPERIMENTS\\.jsonl|sendback).*)", "destination": "/index.html" }
+  ]
+}

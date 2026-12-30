@@ -1,0 +1,11 @@
+__pycache__/
+.ocr_cache/
+ui/node_modules/
+real/*.pdf
+answers/real/
+# practice data is large and fill.py makes it again, always the same
+data/dev_*/
+answers/dev_*/
+replay/dev_*/
+# pictures of the practice handwriting, made by gemma/crops.py
+gemma/crops.zip

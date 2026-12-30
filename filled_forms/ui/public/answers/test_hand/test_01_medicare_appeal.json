@@ -1,0 +1,23 @@
+{
+ "beneficiary.name": "Naomi Bellweather",
+ "beneficiary.medicare_number": "0 AA0-AA0-AA43",
+ "appeal.item": "Ambulance ride",
+ "appeal.service_date": "08/15/2026",
+ "appeal.notice_date": "09//4/2026",
+ "appeal.late_reason": "I was in the hospitol and could not open ny mail",
+ "appeal.contractor": "Sample Contractor East",
+ "appeal.overpayment": "No",
+ "appeal.why": "The notice soys the visit wos not covered, but it was approved before",
+ "appeal.more": "Pig'thet tes otchadete warut tiere t etein tepognois aon",
+ "evidence.has": "Checked",
+ "evidence.none": null,
+ "appellant.type": "Representative",
+ "appellant.email": "naomibellweather@example.com",
+ "appellant.name": "Hugo Bennet+",
+ "appellant.address": "574 St. Brigid's Close",
+ "appellant.city": "Buffalo",
+ "appellant.state": "NY",
+ "appellant.postal_code": "14202",
+ "appellant.phone": "+/ 7/6 555 0/99",
+ "appeal.date": "10//412026"
+}

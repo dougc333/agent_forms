@@ -1,0 +1,1202 @@
+{
+ "id": "dev_02_trip_cancellation",
+ "form": "trip_cancellation",
+ "style": "messy",
+ "font": "comic-neue",
+ "person": {
+  "id": "dev_02",
+  "split": "dev",
+  "name": "Marcus Oyelaran",
+  "age": 52,
+  "country": "USA",
+  "tags": [
+   "other_insurance"
+  ]
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "claimant.account_and_policy": {
+   "value": "SafeTrip / ST-877966",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    184.3,
+    235.4,
+    572.6,
+    248.2
+   ]
+  },
+  "claimant.name": {
+   "value": "Marcus Oyelaran",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    117.4,
+    255.7,
+    572.6,
+    271.4
+   ]
+  },
+  "claimant.address": {
+   "value": "516 Old Mill Rd, Apartment 14B, care of the front desk, see the attached letter",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.7,
+    287.9,
+    282.2,
+    300.7
+   ],
+   "too_long": "below"
+  },
+  "claimant.city": {
+   "value": "Denver",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    291.9,
+    287.9,
+    405.0,
+    300.7
+   ]
+  },
+  "claimant.state": {
+   "value": "CO",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    413.5,
+    287.9,
+    440.0,
+    300.7
+   ]
+  },
+  "claimant.postal_code": {
+   "value": "80202",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    448.2,
+    287.9,
+    497.3,
+    300.7
+   ]
+  },
+  "claimant.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    509.8,
+    287.9,
+    572.5,
+    300.7
+   ]
+  },
+  "claimant.email": {
+   "value": "marcus.oyelaran@example.com",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.8,
+    316.0,
+    216.0,
+    328.8
+   ]
+  },
+  "claimant.home_phone": {
+   "value": "+1 303 555 0146",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    225.2,
+    316.0,
+    391.5,
+    328.8
+   ]
+  },
+  "claimant.cell_phone": {
+   "value": "+1 303 555 0168",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    405.0,
+    316.0,
+    559.3,
+    328.8
+   ]
+  },
+  "guardian.name": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    90.0,
+    351.7,
+    572.6,
+    367.4
+   ]
+  },
+  "guardian.address": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.8,
+    385.2,
+    282.2,
+    398.0
+   ]
+  },
+  "guardian.city": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    291.9,
+    385.2,
+    405.0,
+    398.0
+   ]
+  },
+  "guardian.state": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    413.5,
+    385.2,
+    440.0,
+    398.0
+   ]
+  },
+  "guardian.postal_code": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    448.2,
+    385.2,
+    503.3,
+    398.0
+   ]
+  },
+  "guardian.country": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    513.6,
+    385.2,
+    568.7,
+    398.0
+   ]
+  },
+  "guardian.relationship": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    153.4,
+    403.8,
+    572.6,
+    419.5
+   ]
+  },
+  "guardian.home_phone": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    99.4,
+    426.3,
+    295.2,
+    443.2
+   ]
+  },
+  "guardian.cell_phone": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    359.3,
+    426.3,
+    572.6,
+    443.2
+   ]
+  },
+  "guardian.email": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    108.7,
+    450.0,
+    572.6,
+    465.7
+   ]
+  },
+  "supplier.company": {
+   "value": "Lantern & Oak Travel",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    102.2,
+    556.6,
+    250.6,
+    572.3
+   ]
+  },
+  "supplier.address": {
+   "value": "533 Harbor View Dr, Apartment 14B, care of the front desk, see the attached letter",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    296.1,
+    556.6,
+    572.5,
+    572.3
+   ],
+   "too_long": "below"
+  },
+  "supplier.city": {
+   "value": "Austin",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.8,
+    586.0,
+    295.2,
+    598.7
+   ]
+  },
+  "supplier.state": {
+   "value": "TX",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    304.8,
+    586.0,
+    363.0,
+    598.7
+   ]
+  },
+  "supplier.postal_code": {
+   "value": "78701",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    371.6,
+    586.0,
+    452.2,
+    598.7
+   ]
+  },
+  "supplier.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    460.8,
+    586.0,
+    572.6,
+    598.7
+   ]
+  },
+  "supplier.contact": {
+   "value": "Mark Lin",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    78.5,
+    605.5,
+    295.2,
+    621.2
+   ]
+  },
+  "supplier.phone": {
+   "value": "+1 512 555 0183",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    432.8,
+    605.5,
+    572.5,
+    621.2
+   ]
+  },
+  "trip.plan_purchased": {
+   "value": "2026-04-18",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    220.5,
+    628.0,
+    295.2,
+    643.7
+   ],
+   "iso": "2026-04-18"
+  },
+  "trip.initial_deposit": {
+   "value": "2026-04-11",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    438.4,
+    628.0,
+    572.5,
+    643.7
+   ],
+   "iso": "2026-04-11"
+  },
+  "trip.departure": {
+   "value": "2026-09-04",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    167.6,
+    650.5,
+    295.2,
+    666.2
+   ],
+   "iso": "2026-09-04"
+  },
+  "trip.return": {
+   "value": "2026-09-18",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    412.4,
+    650.5,
+    572.6,
+    666.2
+   ],
+   "iso": "2026-09-18"
+  },
+  "trip.air_travel_arranged": {
+   "value": "Booked directly with the airline",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    277.2,
+    673.0,
+    572.6,
+    688.7
+   ]
+  },
+  "loss.1.company": {
+   "value": "Hotel Miramar",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    37.7,
+    128.0,
+    169.6,
+    145.6
+   ]
+  },
+  "loss.1.amount_paid": {
+   "value": "822.00",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    184.8,
+    128.0,
+    230.8,
+    145.6
+   ]
+  },
+  "loss.1.amount_of_loss": {
+   "value": "612.00",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    246.0,
+    128.0,
+    360.7,
+    145.6
+   ]
+  },
+  "loss.1.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    440.6,
+    128.0,
+    509.8,
+    145.6
+   ]
+  },
+  "loss.1.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    522.7,
+    128.0,
+    570.9,
+    145.6
+   ]
+  },
+  "loss.1.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    397.4,
+    127.0,
+    404.0,
+    134.0
+   ]
+  },
+  "loss.2.company": {
+   "value": "Northline Airways",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    37.7,
+    150.3,
+    169.6,
+    168.0
+   ]
+  },
+  "loss.2.amount_paid": {
+   "value": "2,396.99",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    184.8,
+    150.3,
+    230.8,
+    168.0
+   ]
+  },
+  "loss.2.amount_of_loss": {
+   "value": "2,396.99",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    246.0,
+    150.3,
+    360.7,
+    168.0
+   ]
+  },
+  "loss.2.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    440.6,
+    150.3,
+    509.8,
+    168.0
+   ]
+  },
+  "loss.2.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    522.7,
+    150.3,
+    570.9,
+    168.0
+   ]
+  },
+  "loss.2.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    397.4,
+    150.3,
+    404.0,
+    157.3
+   ]
+  },
+  "loss.3.company": {
+   "value": "Coastal Car Hire",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    37.7,
+    173.6,
+    169.6,
+    191.3
+   ]
+  },
+  "loss.3.amount_paid": {
+   "value": "1,754.50",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    184.8,
+    173.6,
+    230.8,
+    191.3
+   ]
+  },
+  "loss.3.amount_of_loss": {
+   "value": "1,727.50",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    246.0,
+    173.6,
+    360.7,
+    191.3
+   ]
+  },
+  "loss.3.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    440.6,
+    173.6,
+    509.8,
+    191.3
+   ]
+  },
+  "loss.3.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    522.7,
+    173.6,
+    570.9,
+    191.3
+   ]
+  },
+  "loss.3.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    397.4,
+    172.6,
+    404.0,
+    179.6
+   ]
+  },
+  "loss.4.company": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    37.7,
+    197.0,
+    169.6,
+    214.6
+   ]
+  },
+  "loss.4.amount_paid": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    184.8,
+    197.0,
+    230.8,
+    214.6
+   ]
+  },
+  "loss.4.amount_of_loss": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    246.0,
+    197.0,
+    360.7,
+    214.6
+   ]
+  },
+  "loss.4.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    440.6,
+    197.0,
+    509.8,
+    214.6
+   ]
+  },
+  "loss.4.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    522.7,
+    197.0,
+    570.9,
+    214.6
+   ]
+  },
+  "loss.4.reimbursed": {
+   "value": null,
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    368.1,
+    196.0,
+    404.0,
+    202.9
+   ]
+  },
+  "loss_total.amount_paid": {
+   "value": "4,973.49",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    184.8,
+    219.3,
+    229.0,
+    236.9
+   ]
+  },
+  "loss_total.amount_of_loss": {
+   "value": "4,736.49",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    246.0,
+    219.3,
+    360.7,
+    236.9
+   ]
+  },
+  "loss_total.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    524.8,
+    219.3,
+    570.9,
+    236.9
+   ]
+  },
+  "reason.date": {
+   "value": "2026-08-24",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    218.8,
+    258.3,
+    568.9,
+    276.0
+   ],
+   "iso": "2026-08-24"
+  },
+  "reason.reason": {
+   "value": "Medical: concussion and the airline had no other seats that week, see the attached letter, and please call me in the morning if anything is not clear",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    143.3,
+    280.1,
+    568.9,
+    297.7
+   ],
+   "too_long": "below"
+  },
+  "medical.person": {
+   "value": "Marcus Oyelaran",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    216.0,
+    319.7,
+    568.9,
+    337.3
+   ]
+  },
+  "medical.date_of_birth": {
+   "value": "1974-07-25",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    95.8,
+    341.9,
+    230.8,
+    359.5
+   ],
+   "iso": "1974-07-25"
+  },
+  "medical.relationship": {
+   "value": "Self",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    344.9,
+    341.9,
+    568.9,
+    359.5
+   ]
+  },
+  "medical.began": {
+   "value": "2026-08-24",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    163.3,
+    365.1,
+    230.8,
+    382.7
+   ],
+   "iso": "2026-08-24"
+  },
+  "medical.ended": {
+   "value": "2026-09-16",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    290.9,
+    365.1,
+    570.9,
+    382.7
+   ],
+   "iso": "2026-09-16"
+  },
+  "medical.nature": {
+   "value": "Hit head in a bicycle accident on Harbor View Dr",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.5,
+    398.2,
+    570.9,
+    439.2
+   ]
+  },
+  "medical.hospitalization": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    207.0,
+    446.1,
+    570.9,
+    463.7
+   ]
+  },
+  "physician.patient": {
+   "value": "Marcus Oyelaran",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    99.6,
+    484.6,
+    299.2,
+    502.2
+   ]
+  },
+  "physician.doctor": {
+   "value": "Dr. Amelia Hartwell",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    366.5,
+    484.6,
+    570.9,
+    502.2
+   ]
+  },
+  "physician.address": {
+   "value": "643 Juniper Ct, Apartment 14B, care of the front desk, see the attached letter",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.5,
+    517.1,
+    279.4,
+    529.8
+   ],
+   "too_long": "below"
+  },
+  "physician.city": {
+   "value": "Seattle",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    292.9,
+    517.1,
+    405.0,
+    529.8
+   ]
+  },
+  "physician.state": {
+   "value": "WA",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    414.7,
+    517.1,
+    438.5,
+    529.8
+   ]
+  },
+  "physician.postal_code": {
+   "value": "98101",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    448.2,
+    517.1,
+    497.2,
+    529.8
+   ]
+  },
+  "physician.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    512.1,
+    517.1,
+    570.9,
+    529.8
+   ]
+  },
+  "physician.phone": {
+   "value": "+1 206 555 0125",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.5,
+    544.7,
+    279.4,
+    557.5
+   ]
+  },
+  "physician.fax": {
+   "value": "+1 206 555 0189",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    311.4,
+    544.7,
+    570.9,
+    557.5
+   ]
+  },
+  "physician.patient_date_of_birth": {
+   "value": "1974-07-25",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    128.2,
+    563.8,
+    230.8,
+    576.5
+   ],
+   "iso": "1974-07-25"
+  },
+  "physician.symptoms_date": {
+   "value": "2026-08-24",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    460.8,
+    563.8,
+    570.9,
+    576.5
+   ],
+   "iso": "2026-08-24"
+  },
+  "physician.first_treatment": {
+   "value": "2026-08-25",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    136.8,
+    582.8,
+    570.9,
+    598.5
+   ],
+   "iso": "2026-08-25"
+  },
+  "physician.diagnosis": {
+   "value": "Concussion",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    84.2,
+    605.8,
+    570.9,
+    621.5
+   ]
+  },
+  "physician.other_doctor": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    109.4,
+    651.8,
+    299.2,
+    667.5
+   ]
+  },
+  "physician.other_doctor_when": {
+   "value": null,
+   "kind": "date",
+   "page": 2,
+   "box": [
+    339.1,
+    651.8,
+    570.9,
+    667.5
+   ]
+  },
+  "physician.prior_treatment": {
+   "value": "Yes, checkup on 2026-03-29",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.5,
+    730.1,
+    570.9,
+    751.5
+   ]
+  },
+  "physician.name": {
+   "value": "Dr. Amelia Hartwell",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    111.6,
+    103.7,
+    299.2,
+    119.4
+   ]
+  },
+  "physician.signature": {
+   "value": "/s/ Amelia Hartwell",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    398.2,
+    103.7,
+    572.4,
+    119.4
+   ]
+  },
+  "physician.taxpayer_id": {
+   "value": "00-0000760",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    111.6,
+    126.7,
+    299.2,
+    142.4
+   ]
+  },
+  "physician.date_completed": {
+   "value": "2026-09-10",
+   "kind": "date",
+   "page": 3,
+   "box": [
+    398.2,
+    126.7,
+    572.4,
+    142.4
+   ],
+   "iso": "2026-09-10"
+  },
+  "physician.treated_by_someone_else": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    231.8,
+    629.7,
+    238.4,
+    636.3
+   ]
+  },
+  "physician.travel_prohibited": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    472.7,
+    675.6,
+    479.3,
+    682.2
+   ]
+  },
+  "documents.payment_proof": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.5,
+    330.1,
+    47.5,
+    337.7
+   ]
+  },
+  "documents.cancellation_proof": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.5,
+    361.4,
+    47.5,
+    369.0
+   ]
+  },
+  "documents.airline_ticket": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.5,
+    379.8,
+    47.5,
+    387.4
+   ]
+  },
+  "documents.police_report": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.5,
+    398.2,
+    47.5,
+    405.7
+   ]
+  },
+  "documents.car_rental_agreement": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.5,
+    416.5,
+    47.5,
+    424.1
+   ]
+  },
+  "documents.reimbursement_statements": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.5,
+    434.9,
+    47.5,
+    442.4
+   ]
+  },
+  "documents.other": {
+   "value": "Letter from employer",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    144.7,
+    460.1,
+    571.7,
+    475.8
+   ]
+  },
+  "other_insurance.has": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    216.0,
+    500.4,
+    223.0,
+    507.4
+   ]
+  },
+  "other_insurance.company_and_address": {
+   "value": "Evergreen Mutual, 77 Summit Way, Hartford, CT 06103",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    40.5,
+    533.0,
+    572.4,
+    578.2
+   ]
+  },
+  "other_insurance.type": {
+   "value": "Health",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    40.5,
+    594.7,
+    232.9,
+    607.6
+   ]
+  },
+  "other_insurance.policy_number": {
+   "value": "H9805054",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    241.6,
+    594.7,
+    352.1,
+    607.6
+   ]
+  },
+  "other_insurance.contact": {
+   "value": "Dana Whitfield",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    360.8,
+    594.7,
+    438.8,
+    607.6
+   ]
+  },
+  "other_insurance.phone": {
+   "value": "+1 303 555 0110",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    447.5,
+    594.7,
+    572.4,
+    607.6
+   ]
+  },
+  "consent.accept": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 4,
+   "box": [
+    79.2,
+    455.0,
+    86.8,
+    463.0
+   ]
+  },
+  "consent.email": {
+   "value": "marcus.oyelaran@example.com",
+   "kind": "text",
+   "page": 4,
+   "box": [
+    104.8,
+    519.8,
+    564.2,
+    531.4
+   ]
+  }
+ }
+}

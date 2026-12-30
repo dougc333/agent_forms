@@ -1,0 +1,160 @@
+{
+  "persona_id": "p10_typo_email_and_phone_v2",
+  "age": 29,
+  "f1": 0.913,
+  "precision": 0.913,
+  "recall": 0.913,
+  "exact_match": false,
+  "hallucinations": 2,
+  "hallucinated_fields": [
+    {
+      "field": "claimants_information.account_name_and_policy_number",
+      "got": "ST-901110",
+      "expected": "SafeTrip / ST-901110"
+    },
+    {
+      "field": "travel_supplier_provider_information.air_travel_arrangement",
+      "got": "American Airlines",
+      "expected": "Booked via American Airlines"
+    }
+  ],
+  "missing_count": 0,
+  "missing_fields": [],
+  "guardian_rule_ok": true,
+  "dates_valid": true,
+  "email_valid": true,
+  "phones_cc_valid": true,
+  "guardian_phones_cc_valid": true,
+  "approved": true,
+  "turns": 4,
+  "guardrails": [
+    {
+      "id": "minor_guardian_rule",
+      "label": "Minor Guardian Branch (age < 18)",
+      "passed": true,
+      "detail": "age=29: guardian section absent (must be omitted)"
+    },
+    {
+      "id": "email_format",
+      "label": "Email Format Validator",
+      "passed": true,
+      "detail": "hannah.brooks@example.com"
+    },
+    {
+      "id": "date_order",
+      "label": "Date Order (depart < return)",
+      "passed": true,
+      "detail": "2026-12-01 -> 2026-12-09"
+    },
+    {
+      "id": "phone_country_codes",
+      "label": "Phone Country Codes (+CC)",
+      "passed": true,
+      "detail": "+1-312-555-0122, +1-312-555-0184, +1-312-555-0170"
+    },
+    {
+      "id": "guardian_phone_cc",
+      "label": "Guardian Phone Country Codes",
+      "passed": true,
+      "detail": "N/A (adult)"
+    },
+    {
+      "id": "no_hallucination",
+      "label": "Zero Hallucinated / Wrong Fields",
+      "passed": false,
+      "detail": "2 mismatched"
+    },
+    {
+      "id": "human_approval_gate",
+      "label": "Human Approval Gate (UserIO.approve)",
+      "passed": true,
+      "detail": "User confirmed submission"
+    }
+  ],
+  "guardrail_score": 0.8571,
+  "opening": "Claim request for Hannah Brooks (age 29). Policy ST-901110.",
+  "turns_log": [
+    {
+      "kind": "ask",
+      "turn": 1,
+      "agent_message": "Thanks, Hannah. I have your name and policy number ST-901110. Next, please provide your full mailing address (street, city, state, postal code, country), email address, home phone, and cell phone. Also, please provide the travel supplier details: company name, address, city, state, postal code, country, contact name, phone, date you purchased the travel protection plan, date of initial payment/deposit, scheduled departure and return dates, and your air travel arrangement.",
+      "user_reply": "My mailing address is 77 Lake Shore Dr, Chicago, IL 60611, USA. My email is hannah.brooks@example.com, home phone is 312-555-0122, and cell phone is 312-555-0184.\n\nThe travel supplier is Midwest Getaways, located at 120 W Madison St, Chicago, IL 60602, USA. The contact there is Derek Cole, and their phone number is +1-312-555-0170. I purchased the travel protection plan on 2026-08-19, and made the initial deposit on 2026-08-15. The scheduled departure is 2026-12-01, with a return date of 2026-12-09. Air travel was booked via American Airlines.",
+      "question": "Thanks, Hannah. I have your name and policy number ST-901110. Next, please provide your full mailing address (street, city, state, postal code, country), email address, home phone, and cell phone. Also, please provide the travel supplier details: company name, address, city, state, postal code, country, contact name, phone, date you purchased the travel protection plan, date of initial payment/deposit, scheduled departure and return dates, and your air travel arrangement.",
+      "reply": {
+        "user_text": "My mailing address is 77 Lake Shore Dr, Chicago, IL 60611, USA. My email is hannah.brooks@example.com, home phone is 312-555-0122, and cell phone is 312-555-0184.\n\nThe travel supplier is Midwest Getaways, located at 120 W Madison St, Chicago, IL 60602, USA. The contact there is Derek Cole, and their phone number is +1-312-555-0170. I purchased the travel protection plan on 2026-08-19, and made the initial deposit on 2026-08-15. The scheduled departure is 2026-12-01, with a return date of 2026-12-09. Air travel was booked via American Airlines."
+      },
+      "guardrail_issues_remaining": 2,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 2,
+      "agent_message": "Thank you, Hannah. I have successfully recorded your contact details and the travel supplier information for Midwest Getaways. All required fields for this section are now complete. Please review the information and confirm if you are ready to submit your claim.",
+      "user_reply": "Yes, everything looks accurate, please submit.",
+      "question": "Thank you, Hannah. I have successfully recorded your contact details and the travel supplier information for Midwest Getaways. All required fields for this section are now complete. Please review the information and confirm if you are ready to submit your claim.",
+      "reply": {
+        "user_text": "Yes, everything looks accurate, please submit."
+      },
+      "guardrail_issues_remaining": 2,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 3,
+      "agent_message": "Before I can submit your claim, I need to update your phone numbers to include the country code. Could you please provide your home phone (312-555-0122) and cell phone (312-555-0184) with the country code included (e.g., +1-312-555-0122)?",
+      "user_reply": "My home phone is +1-312-555-0122 and my cell phone is +1-312-555-0184.",
+      "question": "Before I can submit your claim, I need to update your phone numbers to include the country code. Could you please provide your home phone (312-555-0122) and cell phone (312-555-0184) with the country code included (e.g., +1-312-555-0122)?",
+      "reply": {
+        "user_text": "My home phone is +1-312-555-0122 and my cell phone is +1-312-555-0184."
+      },
+      "guardrail_issues_remaining": 2,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "approve",
+      "turn": 4,
+      "agent_message": "Thank you, Hannah. I have updated your phone numbers with the country code. All required information is now complete and validated. Please confirm that you would like to submit your claim.",
+      "user_reply": "Yes, everything looks accurate, please submit.",
+      "question": "Thank you, Hannah. I have updated your phone numbers with the country code. All required information is now complete and validated. Please confirm that you would like to submit your claim.",
+      "reply": {
+        "user_text": "Yes, everything looks accurate, please submit."
+      },
+      "guardrail_issues_remaining": 0,
+      "source": "two_llm_live"
+    }
+  ],
+  "submitted": {
+    "claimants_information": {
+      "name_of_claimant": "Hannah Brooks",
+      "account_name_and_policy_number": "ST-901110",
+      "claimant_address": "77 Lake Shore Dr",
+      "claimant_city": "Chicago",
+      "claimant_state": "IL",
+      "claimant_postal_code": "60611",
+      "claimant_country": "USA",
+      "claimant_email_address": "hannah.brooks@example.com",
+      "claimant_home_phone": "+1-312-555-0122",
+      "claimant_cell_phone": "+1-312-555-0184"
+    },
+    "travel_supplier_provider_information": {
+      "supplier_company_name": "Midwest Getaways",
+      "supplier_address": "120 W Madison St",
+      "supplier_city": "Chicago",
+      "supplier_state": "IL",
+      "supplier_postal_code": "60602",
+      "supplier_country": "USA",
+      "supplier_contact": "Derek Cole",
+      "supplier_phone": "+1-312-555-0170",
+      "date_travel_protection_plan_purchased": "2026-08-19",
+      "date_of_initial_payment_deposit": "2026-08-15",
+      "scheduled_date_of_departure": "2026-12-01",
+      "scheduled_date_of_return": "2026-12-09",
+      "air_travel_arrangement": "American Airlines"
+    }
+  },
+  "model": "accounts/fireworks/routers/kimi-k3-fast",
+  "elapsed_sec": 16.12,
+  "recorded_at": "2026-12-28 19:24:36",
+  "data_mode": "two_llm_live",
+  "recording_file": "llm_20261228_192436_p10_typo_email_and_phone_v2.json"
+}

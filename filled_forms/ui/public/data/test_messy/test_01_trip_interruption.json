@@ -1,0 +1,1079 @@
+{
+ "id": "test_01_trip_interruption",
+ "form": "trip_interruption",
+ "style": "messy",
+ "font": "ibm-plex-mono",
+ "person": {
+  "id": "test_01",
+  "split": "test",
+  "name": "Naomi Bellweather",
+  "age": 45,
+  "country": "USA",
+  "tags": []
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "claimant.account_and_policy": {
+   "value": "SafeTrip / ST-452396",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.0,
+    303.2,
+    567.4,
+    314.5
+   ]
+  },
+  "claimant.name": {
+   "value": "Naomi Bellweather",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.0,
+    329.0,
+    567.4,
+    341.7
+   ]
+  },
+  "claimant.address": {
+   "value": "574 St. Brigid's Close",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    40.4,
+    359.7,
+    220.5,
+    372.5
+   ]
+  },
+  "claimant.city": {
+   "value": "Buffalo",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    232.2,
+    359.7,
+    349.2,
+    372.5
+   ]
+  },
+  "claimant.state": {
+   "value": "NY",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    357.7,
+    359.7,
+    412.0,
+    372.5
+   ]
+  },
+  "claimant.postal_code": {
+   "value": "14202",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    419.8,
+    359.7,
+    493.9,
+    372.5
+   ]
+  },
+  "claimant.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    501.7,
+    359.7,
+    567.4,
+    372.5
+   ]
+  },
+  "claimant.email": {
+   "value": "naomi.bellweather@example.com",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.8,
+    387.6,
+    216.9,
+    400.4
+   ]
+  },
+  "claimant.home_phone": {
+   "value": "+1 716 555 0199",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    222.7,
+    387.6,
+    395.3,
+    400.4
+   ]
+  },
+  "claimant.cell_phone": {
+   "value": "+1 716 555 0190",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    405.0,
+    387.6,
+    567.4,
+    400.4
+   ]
+  },
+  "supplier.company": {
+   "value": "Golden Compass Travel",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    114.8,
+    462.2,
+    256.5,
+    477.2
+   ]
+  },
+  "supplier.address": {
+   "value": "90 Quarry Hill Rd, Apartment 14B, care of the front desk",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    306.0,
+    462.2,
+    567.4,
+    477.2
+   ],
+   "too_long": "below"
+  },
+  "supplier.city": {
+   "value": "Portland",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.8,
+    493.0,
+    284.8,
+    505.8
+   ]
+  },
+  "supplier.state": {
+   "value": "OR",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    294.6,
+    493.0,
+    360.3,
+    505.8
+   ]
+  },
+  "supplier.postal_code": {
+   "value": "97205",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    368.3,
+    493.0,
+    469.3,
+    505.8
+   ]
+  },
+  "supplier.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    477.2,
+    493.0,
+    567.4,
+    505.8
+   ]
+  },
+  "supplier.contact": {
+   "value": "Marisol Vega, office manager, second floor, see the attached letter",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.0,
+    523.0,
+    300.7,
+    535.8
+   ],
+   "too_long": "below"
+  },
+  "supplier.phone": {
+   "value": "+1 503 555 0101",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    309.0,
+    523.0,
+    568.6,
+    535.8
+   ]
+  },
+  "trip.plan_purchased": {
+   "value": "June 19, 2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    42.9,
+    552.0,
+    300.7,
+    564.8
+   ],
+   "iso": "2026-06-19"
+  },
+  "trip.initial_deposit": {
+   "value": "June 11, 2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    309.0,
+    553.0,
+    568.6,
+    565.8
+   ],
+   "iso": "2026-06-11"
+  },
+  "trip.departure": {
+   "value": "October 06, 2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    42.9,
+    579.9,
+    300.7,
+    592.6
+   ],
+   "iso": "2026-10-06"
+  },
+  "trip.return": {
+   "value": "October 20, 2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    309.0,
+    580.9,
+    568.6,
+    593.6
+   ],
+   "iso": "2026-10-20"
+  },
+  "trip.air_travel_arranged": {
+   "value": "Travel agent",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    40.4,
+    607.7,
+    568.6,
+    622.7
+   ]
+  },
+  "loss.1.company": {
+   "value": "Alpine Coach Lines",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.4,
+    153.4,
+    171.4,
+    171.0
+   ]
+  },
+  "loss.1.amount_paid": {
+   "value": "240.99",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    153.4,
+    232.6,
+    171.0
+   ]
+  },
+  "loss.1.amount_of_loss": {
+   "value": "73.99",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    153.4,
+    364.7,
+    171.0
+   ]
+  },
+  "loss.1.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    456.5,
+    153.4,
+    525.6,
+    171.0
+   ]
+  },
+  "loss.1.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    539.3,
+    153.4,
+    572.6,
+    171.0
+   ]
+  },
+  "loss.1.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    400.7,
+    154.2,
+    407.3,
+    161.2
+   ]
+  },
+  "loss.2.company": {
+   "value": "Polaris Voyages",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.4,
+    175.7,
+    171.4,
+    193.3
+   ]
+  },
+  "loss.2.amount_paid": {
+   "value": "1,851.00",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    175.7,
+    232.6,
+    193.3
+   ]
+  },
+  "loss.2.amount_of_loss": {
+   "value": "1,851.00",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    175.7,
+    364.7,
+    193.3
+   ]
+  },
+  "loss.2.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    456.5,
+    175.7,
+    525.6,
+    193.3
+   ]
+  },
+  "loss.2.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    539.3,
+    175.7,
+    572.6,
+    193.3
+   ]
+  },
+  "loss.2.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    400.1,
+    176.7,
+    406.7,
+    183.6
+   ]
+  },
+  "loss.3.company": {
+   "value": "Villa Serena",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.4,
+    199.0,
+    171.4,
+    216.6
+   ]
+  },
+  "loss.3.amount_paid": {
+   "value": "2,377.99",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    199.0,
+    232.6,
+    216.6
+   ]
+  },
+  "loss.3.amount_of_loss": {
+   "value": "2,214.99",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    199.0,
+    364.7,
+    216.6
+   ]
+  },
+  "loss.3.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    456.5,
+    199.0,
+    525.6,
+    216.6
+   ]
+  },
+  "loss.3.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    539.3,
+    199.0,
+    572.6,
+    216.6
+   ]
+  },
+  "loss.3.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    400.1,
+    200.0,
+    406.7,
+    207.0
+   ]
+  },
+  "loss.4.company": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.4,
+    222.3,
+    171.4,
+    240.0
+   ]
+  },
+  "loss.4.amount_paid": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    222.3,
+    232.6,
+    240.0
+   ]
+  },
+  "loss.4.amount_of_loss": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    222.3,
+    364.7,
+    240.0
+   ]
+  },
+  "loss.4.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    456.5,
+    222.3,
+    525.6,
+    240.0
+   ]
+  },
+  "loss.4.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    539.3,
+    222.3,
+    572.6,
+    240.0
+   ]
+  },
+  "loss.4.reimbursed": {
+   "value": null,
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    370.8,
+    222.3,
+    406.7,
+    229.3
+   ]
+  },
+  "loss_total.amount_paid": {
+   "value": "4,469.98",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    186.5,
+    244.6,
+    230.7,
+    262.3
+   ]
+  },
+  "loss_total.amount_of_loss": {
+   "value": "4,139.98",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    247.7,
+    244.6,
+    364.7,
+    262.3
+   ]
+  },
+  "loss_total.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    540.7,
+    244.6,
+    572.6,
+    262.3
+   ]
+  },
+  "reason.date": {
+   "value": "October 10, 2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    149.8,
+    285.7,
+    570.6,
+    303.3
+   ],
+   "iso": "2026-10-10"
+  },
+  "reason.reason": {
+   "value": "Medical: fractured right ankle",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    141.8,
+    310.2,
+    572.6,
+    325.2
+   ]
+  },
+  "medical.person": {
+   "value": "Naomi Bellweather",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.0,
+    361.5,
+    572.6,
+    375.0
+   ]
+  },
+  "medical.date_of_birth": {
+   "value": "July 11, 1981",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    40.0,
+    390.6,
+    229.5,
+    404.1
+   ],
+   "iso": "1981-07-11"
+  },
+  "medical.relationship": {
+   "value": "Self",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    239.8,
+    390.6,
+    572.6,
+    404.1
+   ]
+  },
+  "medical.began": {
+   "value": "October 09, 2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    40.0,
+    419.7,
+    229.5,
+    433.2
+   ],
+   "iso": "2026-10-09"
+  },
+  "medical.ended": {
+   "value": "November 07, 2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    239.8,
+    419.7,
+    572.6,
+    433.2
+   ],
+   "iso": "2026-11-07"
+  },
+  "medical.nature": {
+   "value": "Slipped on a wet hotel stairway, right ankle swollen, then it got worse on the second day and could not wait",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.0,
+    448.8,
+    570.6,
+    462.3
+   ],
+   "too_long": "below"
+  },
+  "medical.hospitalization": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.0,
+    477.9,
+    570.6,
+    491.4
+   ]
+  },
+  "physician.patient": {
+   "value": "Naomi Bellweather",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.0,
+    522.0,
+    299.2,
+    535.5
+   ]
+  },
+  "physician.doctor": {
+   "value": "Dr. Yuki Tamura",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    310.0,
+    522.0,
+    570.6,
+    535.5
+   ]
+  },
+  "physician.address": {
+   "value": "935 Kestrel Way, Apartment 14B, care of the front desk",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.0,
+    550.6,
+    220.5,
+    564.1
+   ],
+   "too_long": "below"
+  },
+  "physician.city": {
+   "value": "Chicago",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    229.5,
+    550.6,
+    349.2,
+    564.1
+   ]
+  },
+  "physician.state": {
+   "value": "IL",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    358.2,
+    550.6,
+    411.8,
+    564.1
+   ]
+  },
+  "physician.postal_code": {
+   "value": "60601",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    420.8,
+    550.6,
+    493.2,
+    564.1
+   ]
+  },
+  "physician.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    503.6,
+    550.6,
+    570.6,
+    564.1
+   ]
+  },
+  "physician.phone": {
+   "value": "+1 312 555 0139",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.0,
+    579.2,
+    300.7,
+    592.7
+   ]
+  },
+  "physician.fax": {
+   "value": "+1 312 555 0115",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    310.0,
+    579.2,
+    570.6,
+    592.7
+   ]
+  },
+  "physician.patient_date_of_birth": {
+   "value": "July 11, 1981",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    40.0,
+    607.8,
+    229.5,
+    621.3
+   ],
+   "iso": "1981-07-11"
+  },
+  "physician.symptoms_date": {
+   "value": "October 09, 2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    239.8,
+    607.8,
+    570.6,
+    621.3
+   ],
+   "iso": "2026-10-09"
+  },
+  "physician.first_treatment": {
+   "value": "October 09, 2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    40.0,
+    636.4,
+    229.5,
+    649.9
+   ],
+   "iso": "2026-10-09"
+  },
+  "physician.other_doctor": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.0,
+    666.2,
+    300.7,
+    679.7
+   ]
+  },
+  "physician.other_doctor_when": {
+   "value": null,
+   "kind": "date",
+   "page": 2,
+   "box": [
+    310.0,
+    666.2,
+    570.6,
+    679.7
+   ]
+  },
+  "physician.diagnosis": {
+   "value": "Fractured right ankle",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.0,
+    695.1,
+    570.6,
+    708.5
+   ]
+  },
+  "physician.prior_treatment": {
+   "value": "None",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    40.0,
+    100.8,
+    570.6,
+    155.5
+   ]
+  },
+  "physician.name": {
+   "value": "Dr. Yuki Tamura",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    108.7,
+    199.1,
+    302.4,
+    212.6
+   ]
+  },
+  "physician.signature": {
+   "value": "/s/ Yuki Tamura",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    405.0,
+    199.1,
+    570.6,
+    212.6
+   ]
+  },
+  "physician.taxpayer_id": {
+   "value": "00-0000879",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    95.0,
+    220.5,
+    302.4,
+    234.0
+   ]
+  },
+  "physician.date_completed": {
+   "value": "October 30, 2026",
+   "kind": "date",
+   "page": 3,
+   "box": [
+    384.8,
+    220.5,
+    570.6,
+    234.0
+   ],
+   "iso": "2026-10-30"
+  },
+  "physician.treated_by_someone_else": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    431.0,
+    628.2,
+    437.7,
+    634.8
+   ]
+  },
+  "physician.travel_prohibited": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    501.2,
+    714.5,
+    507.8,
+    721.1
+   ]
+  },
+  "documents.payment_proof": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.0,
+    431.6,
+    48.2,
+    439.9
+   ]
+  },
+  "documents.airline_ticket": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.0,
+    457.9,
+    48.2,
+    466.2
+   ]
+  },
+  "documents.police_report": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.0,
+    496.1,
+    48.2,
+    504.4
+   ]
+  },
+  "documents.car_rental_agreement": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.0,
+    510.1,
+    48.2,
+    518.4
+   ]
+  },
+  "documents.reimbursement_statements": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    40.0,
+    524.2,
+    48.2,
+    532.4
+   ]
+  },
+  "documents.other": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    141.8,
+    553.7,
+    570.6,
+    567.2
+   ]
+  },
+  "contact.by": {
+   "value": "Email",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    133.2,
+    576.0,
+    141.8,
+    583.9
+   ]
+  },
+  "other_insurance.has": {
+   "value": "No",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    244.1,
+    614.2,
+    252.0,
+    622.1
+   ]
+  },
+  "other_insurance.company_and_address": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    40.0,
+    646.6,
+    570.6,
+    660.1
+   ]
+  },
+  "other_insurance.type": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    40.0,
+    675.0,
+    239.0,
+    688.5
+   ]
+  },
+  "other_insurance.policy_number": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    248.0,
+    675.0,
+    360.0,
+    688.5
+   ]
+  },
+  "other_insurance.phone": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    369.0,
+    675.0,
+    570.6,
+    688.5
+   ]
+  },
+  "consent.accept": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 4,
+   "box": [
+    78.9,
+    575.7,
+    86.6,
+    583.6
+   ]
+  },
+  "consent.email": {
+   "value": "naomi.bellweather@example.com",
+   "kind": "text",
+   "page": 4,
+   "box": [
+    105.6,
+    636.5,
+    564.9,
+    648.0
+   ]
+  }
+ }
+}

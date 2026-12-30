@@ -1,0 +1,360 @@
+{
+ "id": "test_01_collision_damage",
+ "form": "collision_damage",
+ "style": "typed",
+ "font": "helvetica",
+ "person": {
+  "id": "test_01",
+  "split": "test",
+  "name": "Naomi Bellweather",
+  "age": 45,
+  "country": "USA",
+  "tags": []
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "claimant.plan": {
+   "value": "SafeTrip / ST-452396",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.8,
+    303.8,
+    569.5,
+    316.6
+   ]
+  },
+  "claimant.name_and_birthdate_1": {
+   "value": "Naomi Bellweather, 1981-07-11",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    49.7,
+    338.4,
+    569.5,
+    351.2
+   ]
+  },
+  "claimant.name_and_birthdate_2": {
+   "value": "Judith Bellweather, 1983-05-12",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    49.7,
+    360.0,
+    569.5,
+    372.8
+   ]
+  },
+  "claimant.name_and_birthdate_3": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    49.7,
+    383.2,
+    569.5,
+    396.0
+   ]
+  },
+  "claimant.name_and_birthdate_4": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    49.7,
+    406.4,
+    569.5,
+    419.2
+   ]
+  },
+  "claimant.email": {
+   "value": "naomi.bellweather@example.com",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    40.7,
+    435.6,
+    234.0,
+    448.4
+   ]
+  },
+  "claimant.home_phone": {
+   "value": "+1 716 555 0199",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    243.0,
+    435.6,
+    391.5,
+    448.4
+   ]
+  },
+  "claimant.cell_phone": {
+   "value": "+1 716 555 0190",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    405.0,
+    435.6,
+    553.5,
+    448.4
+   ]
+  },
+  "claimant.address": {
+   "value": "574 St. Brigid's Close",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    40.5,
+    464.8,
+    226.8,
+    477.5
+   ]
+  },
+  "claimant.city": {
+   "value": "Buffalo",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    234.0,
+    464.8,
+    352.1,
+    477.5
+   ]
+  },
+  "claimant.state": {
+   "value": "NY",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    361.1,
+    464.8,
+    435.6,
+    477.5
+   ]
+  },
+  "claimant.postal_code": {
+   "value": "14202",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    444.4,
+    464.8,
+    509.0,
+    477.5
+   ]
+  },
+  "claimant.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    517.8,
+    464.8,
+    569.5,
+    477.5
+   ]
+  },
+  "collision.date": {
+   "value": "October 02, 2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    114.8,
+    504.0,
+    569.5,
+    519.8
+   ],
+   "iso": "2026-10-02"
+  },
+  "collision.description": {
+   "value": "Another car hit the rear bumper of our rental at a red light",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.8,
+    537.8,
+    569.5,
+    581.0
+   ]
+  },
+  "collision.place": {
+   "value": "Parking lot, 332 Kestrel Way, Oslo",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.8,
+    599.0,
+    569.5,
+    642.2
+   ]
+  },
+  "collision.phone": {
+   "value": "+1 716 555 0152",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    40.7,
+    662.3,
+    226.8,
+    675.1
+   ]
+  },
+  "collision.contact": {
+   "value": "Hugo Bennett",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    234.0,
+    662.3,
+    569.5,
+    675.1
+   ]
+  },
+  "documents.police_report": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    123.8,
+    46.8,
+    130.7
+   ]
+  },
+  "documents.car_rental_agreement": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    138.2,
+    46.8,
+    145.1
+   ]
+  },
+  "documents.payment_proof": {
+   "value": null,
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    152.6,
+    46.8,
+    159.5
+   ]
+  },
+  "documents.other": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    145.0,
+    170.6,
+    571.0,
+    183.4
+   ]
+  },
+  "amount_claimed.description": {
+   "value": "Repair cost 1,093.00 plus 4 days of lost rental fee",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    43.4,
+    225.0,
+    571.0,
+    255.8
+   ]
+  },
+  "other_insurance.has": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    243.2,
+    284.0,
+    250.0,
+    290.3
+   ]
+  },
+  "other_insurance.company_and_address": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    43.4,
+    321.3,
+    571.0,
+    357.8
+   ]
+  },
+  "other_insurance.type": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    43.4,
+    379.4,
+    226.8,
+    392.2
+   ]
+  },
+  "other_insurance.policy_number": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    234.7,
+    379.4,
+    337.7,
+    392.2
+   ]
+  },
+  "other_insurance.contact": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    346.8,
+    379.4,
+    436.5,
+    392.2
+   ]
+  },
+  "other_insurance.phone": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    444.4,
+    379.4,
+    571.0,
+    392.2
+   ]
+  },
+  "consent.accept": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    78.5,
+    461.5,
+    86.1,
+    469.4
+   ]
+  },
+  "consent.email": {
+   "value": "naomi.bellweather@example.com",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    104.1,
+    526.3,
+    563.5,
+    537.8
+   ]
+  }
+ }
+}

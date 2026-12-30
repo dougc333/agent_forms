@@ -1,0 +1,267 @@
+{
+ "id": "test_02_newyork_proxy",
+ "form": "newyork_proxy",
+ "style": "hand",
+ "font": "indie-flower",
+ "person": {
+  "id": "test_02",
+  "split": "test",
+  "name": "Rafael Quintero",
+  "age": 39,
+  "country": "USA",
+  "tags": [
+   "not_medical",
+   "reimbursed"
+  ]
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "patient.name": {
+   "value": "Rafael Quintero",
+   "kind": "text",
+   "page": 7,
+   "box": [
+    78.1,
+    72.8,
+    564.7,
+    94.8
+   ]
+  },
+  "agent.name": {
+   "value": "Marisol Vega",
+   "kind": "text",
+   "page": 7,
+   "box": [
+    151.5,
+    96.0,
+    565.3,
+    118.0
+   ]
+  },
+  "agent.address": {
+   "value": "547 Kestrel Way, Apartment 16, Buffalo, NY 14202, telephone +1 716 555 0189, evenings and weekends only",
+   "kind": "text",
+   "page": 7,
+   "box": [
+    68.4,
+    128.8,
+    565.2,
+    170.9
+   ]
+  },
+  "alternate.name": {
+   "value": "Conrad Pike",
+   "kind": "text",
+   "page": 7,
+   "box": [
+    159.0,
+    265.4,
+    564.9,
+    284.2
+   ]
+  },
+  "alternate.address": {
+   "value": "294 Sycamore Blvd, Apartment 34, Buffalo, NY 14202, telephone +1 716 555 0190, evenings and weekends only",
+   "kind": "text",
+   "page": 7,
+   "box": [
+    68.4,
+    294.6,
+    565.2,
+    337.7
+   ]
+  },
+  "proxy.expires": {
+   "value": null,
+   "kind": "text",
+   "page": 7,
+   "box": [
+    68.7,
+    428.1,
+    565.5,
+    467.7
+   ]
+  },
+  "proxy.limits": {
+   "value": null,
+   "kind": "text",
+   "page": 7,
+   "box": [
+    68.4,
+    567.2,
+    562.6,
+    606.7
+   ]
+  },
+  "signer.name": {
+   "value": "Rafael Quintero",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    130.7,
+    59.4,
+    566.4,
+    81.4
+   ]
+  },
+  "signer.date": {
+   "value": "06/09/2026",
+   "kind": "date",
+   "page": 8,
+   "box": [
+    464.7,
+    81.1,
+    565.7,
+    103.1
+   ],
+   "iso": "2026-06-09"
+  },
+  "signer.address": {
+   "value": "373 Orchard Terrace, Chicago, IL, 60601",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    141.3,
+    101.2,
+    564.9,
+    123.2
+   ]
+  },
+  "donation.any": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 8,
+   "box": [
+    68.4,
+    195.1,
+    78.0,
+    205.9
+   ]
+  },
+  "donation.following": {
+   "value": null,
+   "kind": "check",
+   "page": 8,
+   "box": [
+    68.2,
+    215.9,
+    79.0,
+    226.7
+   ]
+  },
+  "donation.following_text": {
+   "value": null,
+   "kind": "text",
+   "page": 8,
+   "box": [
+    84.3,
+    223.4,
+    565.2,
+    245.4
+   ]
+  },
+  "donation.limited": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 8,
+   "box": [
+    68.4,
+    255.5,
+    78.4,
+    266.3
+   ]
+  },
+  "donation.limits_text": {
+   "value": "For transplant only",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    142.5,
+    244.5,
+    564.7,
+    266.5
+   ]
+  },
+  "donation.date": {
+   "value": "06/09/2026",
+   "kind": "date",
+   "page": 8,
+   "box": [
+    435.0,
+    313.6,
+    564.4,
+    335.6
+   ],
+   "iso": "2026-06-09"
+  },
+  "witness_1.date": {
+   "value": "06/09/2026",
+   "kind": "date",
+   "page": 8,
+   "box": [
+    96.6,
+    444.2,
+    288.5,
+    466.2
+   ],
+   "iso": "2026-06-09"
+  },
+  "witness_1.name": {
+   "value": "Alma Reed",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    138.0,
+    466.4,
+    562.4,
+    487.4
+   ]
+  },
+  "witness_1.address": {
+   "value": "310 Kestrel Way, Apartment 7, Building B, Portland, OR 97205, near the public library on Kestrel Way, ring twice",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    114.9,
+    505.5,
+    564.9,
+    549.2
+   ]
+  },
+  "witness_2.date": {
+   "value": "06/09/2026",
+   "kind": "date",
+   "page": 8,
+   "box": [
+    96.0,
+    567.5,
+    288.9,
+    589.5
+   ],
+   "iso": "2026-06-09"
+  },
+  "witness_2.name": {
+   "value": "Hugo Bennett",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    137.1,
+    589.0,
+    564.9,
+    609.2
+   ]
+  },
+  "witness_2.address": {
+   "value": "719 Orchard Terrace, Apartment 1, Building C, Buffalo, NY 14202, near the public library on Kestrel Way, ring twice",
+   "kind": "text",
+   "page": 8,
+   "box": [
+    115.2,
+    628.1,
+    564.3,
+    671.0
+   ]
+  }
+ }
+}

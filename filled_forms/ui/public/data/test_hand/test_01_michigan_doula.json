@@ -1,0 +1,481 @@
+{
+ "id": "test_01_michigan_doula",
+ "form": "michigan_doula",
+ "style": "hand",
+ "font": "reenie-beanie",
+ "person": {
+  "id": "test_01",
+  "split": "test",
+  "name": "Naomi Bellweather",
+  "age": 45,
+  "country": "USA",
+  "tags": []
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "group.date": {
+   "value": "09/13/2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    445.9,
+    123.1,
+    558.1,
+    149.5
+   ],
+   "iso": "2026-09-13"
+  },
+  "group.name": {
+   "value": "Naomi Bellweather",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    214.3,
+    150.8,
+    522.1,
+    177.1
+   ]
+  },
+  "group.address": {
+   "value": "574 St. Brigid's Close",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    138.7,
+    178.3,
+    522.1,
+    204.7
+   ]
+  },
+  "group.city": {
+   "value": "Buffalo",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    118.6,
+    205.9,
+    306.1,
+    232.3
+   ]
+  },
+  "group.state": {
+   "value": "NY",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    348.2,
+    205.9,
+    414.1,
+    232.3
+   ]
+  },
+  "group.postal_code": {
+   "value": "14202",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    445.9,
+    205.9,
+    558.1,
+    232.3
+   ]
+  },
+  "group.phone": {
+   "value": "+1 716 555 0199",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    170.6,
+    233.5,
+    306.1,
+    259.9
+   ]
+  },
+  "group.fax": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    411.6,
+    233.5,
+    558.1,
+    259.9
+   ]
+  },
+  "group.npi": {
+   "value": "0000005971",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    152.4,
+    261.1,
+    558.1,
+    287.5
+   ]
+  },
+  "group.tax_id": {
+   "value": "00-0000462",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    139.7,
+    288.7,
+    558.1,
+    315.1
+   ]
+  },
+  "group.counties": {
+   "value": "Wayne",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    189.4,
+    330.0,
+    558.1,
+    356.4
+   ]
+  },
+  "payment.same_address": {
+   "value": "No",
+   "kind": "choice",
+   "page": 1,
+   "box": [
+    432.0,
+    357.7,
+    456.0,
+    384.1
+   ]
+  },
+  "payment.address": {
+   "value": "PO Box 942, care of Lakeshore Billing Office, second floor, Chicago, IL 60601",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    90.0,
+    399.1,
+    558.1,
+    453.1
+   ]
+  },
+  "contact.name": {
+   "value": "Hugo Bennett, office manager",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    241.0,
+    454.3,
+    558.1,
+    480.7
+   ]
+  },
+  "contact.email": {
+   "value": "naomi.bellweather@example.com",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    175.7,
+    481.9,
+    558.1,
+    508.3
+   ]
+  },
+  "roster.1.name": {
+   "value": "Dev Anand",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    568.6,
+    174.7,
+    583.7
+   ]
+  },
+  "roster.1.npi": {
+   "value": "0000003495",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    568.6,
+    359.3,
+    583.7
+   ]
+  },
+  "roster.1.registered": {
+   "value": "Y",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    568.6,
+    579.8,
+    583.7
+   ]
+  },
+  "roster.2.name": {
+   "value": "Ada Finch",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    584.9,
+    174.7,
+    600.0
+   ]
+  },
+  "roster.2.npi": {
+   "value": "0000001449",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    584.9,
+    359.3,
+    600.0
+   ]
+  },
+  "roster.2.registered": {
+   "value": "Y",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    584.9,
+    579.8,
+    600.0
+   ]
+  },
+  "roster.3.name": {
+   "value": "Celia Moss",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    601.2,
+    174.7,
+    616.1
+   ]
+  },
+  "roster.3.npi": {
+   "value": "0000005801",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    601.2,
+    359.3,
+    616.1
+   ]
+  },
+  "roster.3.registered": {
+   "value": "N",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    601.2,
+    579.8,
+    616.1
+   ]
+  },
+  "roster.4.name": {
+   "value": "Etta Ruiz",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    617.3,
+    174.7,
+    632.4
+   ]
+  },
+  "roster.4.npi": {
+   "value": "0000008580",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    617.3,
+    359.3,
+    632.4
+   ]
+  },
+  "roster.4.registered": {
+   "value": "N",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    617.3,
+    579.8,
+    632.4
+   ]
+  },
+  "roster.5.name": {
+   "value": "Bo Larsen",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    633.6,
+    174.7,
+    648.7
+   ]
+  },
+  "roster.5.npi": {
+   "value": "0000008619",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    633.6,
+    359.3,
+    648.7
+   ]
+  },
+  "roster.5.registered": {
+   "value": "N",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    633.6,
+    579.8,
+    648.7
+   ]
+  },
+  "roster.6.name": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    649.9,
+    174.7,
+    664.8
+   ]
+  },
+  "roster.6.npi": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    649.9,
+    359.3,
+    664.8
+   ]
+  },
+  "roster.6.registered": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    649.9,
+    579.8,
+    664.8
+   ]
+  },
+  "roster.7.name": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    666.0,
+    174.7,
+    681.1
+   ]
+  },
+  "roster.7.npi": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    666.0,
+    359.3,
+    681.1
+   ]
+  },
+  "roster.7.registered": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    666.0,
+    579.8,
+    681.1
+   ]
+  },
+  "roster.8.name": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    682.3,
+    174.7,
+    697.4
+   ]
+  },
+  "roster.8.npi": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    682.3,
+    359.3,
+    697.4
+   ]
+  },
+  "roster.8.registered": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    682.3,
+    579.8,
+    697.4
+   ]
+  },
+  "roster.9.name": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    55.1,
+    698.6,
+    174.7,
+    713.8
+   ]
+  },
+  "roster.9.npi": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    176.3,
+    698.6,
+    359.3,
+    713.8
+   ]
+  },
+  "roster.9.registered": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.8,
+    698.6,
+    579.8,
+    713.8
+   ]
+  }
+ }
+}

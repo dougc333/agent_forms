@@ -1,0 +1,103 @@
+{
+  "status": "idle",
+  "persona_id": null,
+  "phase": "Saved 2-LLM recordings ready for replay",
+  "error": null,
+  "latest": null,
+  "models": [
+    {
+      "id": "accounts/fireworks/routers/kimi-k3-fast",
+      "label": "Kimi K3 Fast (Fireworks)"
+    },
+    {
+      "id": "accounts/fireworks/models/deepseek-v3p1",
+      "label": "DeepSeek V3.1 (Fireworks)"
+    }
+  ],
+  "recordings": [
+    {
+      "file": "llm_20261228_192436_p10_typo_email_and_phone_v2.json",
+      "persona_id": "p10_typo_email_and_phone_v2",
+      "age": 29,
+      "f1": 0.913,
+      "guardrail_score": 0.8571,
+      "exact_match": false,
+      "turns": 4,
+      "model": "accounts/fireworks/routers/kimi-k3-fast",
+      "recorded_at": "2026-12-28 19:24:36",
+      "elapsed_sec": 16.12
+    },
+    {
+      "file": "llm_20261228_192408_p11_minor_with_bad_date_v2.json",
+      "persona_id": "p11_minor_with_bad_date_v2",
+      "age": 16,
+      "f1": 0.9412,
+      "guardrail_score": 0.8571,
+      "exact_match": false,
+      "turns": 4,
+      "model": "accounts/fireworks/routers/kimi-k3-fast",
+      "recorded_at": "2026-12-28 19:24:08",
+      "elapsed_sec": 22.86
+    },
+    {
+      "file": "llm_20261228_192143_p11_minor_with_bad_date_v2.json",
+      "persona_id": "p11_minor_with_bad_date_v2",
+      "age": 16,
+      "f1": 0.9412,
+      "guardrail_score": 0.8571,
+      "exact_match": false,
+      "turns": 5,
+      "model": "accounts/fireworks/routers/kimi-k3-fast",
+      "recorded_at": "2026-12-28 19:21:43",
+      "elapsed_sec": 15.92
+    },
+    {
+      "file": "llm_20261228_192105_p12_international_uk_v2.json",
+      "persona_id": "p12_international_uk_v2",
+      "age": 51,
+      "f1": 0.9565,
+      "guardrail_score": 0.8571,
+      "exact_match": false,
+      "turns": 4,
+      "model": "accounts/fireworks/routers/kimi-k3-fast",
+      "recorded_at": "2026-12-28 19:21:05",
+      "elapsed_sec": 14.13
+    },
+    {
+      "file": "llm_20261228_191851_p01_adult_clean.json",
+      "persona_id": "p01_adult_clean",
+      "age": 34,
+      "f1": 0.913,
+      "guardrail_score": 0.8571,
+      "exact_match": false,
+      "turns": 4,
+      "model": "accounts/fireworks/routers/kimi-k3-fast",
+      "recorded_at": "2026-12-28 19:18:51",
+      "elapsed_sec": 16.36
+    },
+    {
+      "file": "llm_20261228_191543_p05_minor_with_bad_date.json",
+      "persona_id": "p05_minor_with_bad_date",
+      "age": 16,
+      "f1": 0.9412,
+      "guardrail_score": 0.8571,
+      "exact_match": false,
+      "turns": 4,
+      "model": "accounts/fireworks/routers/kimi-k3-fast",
+      "recorded_at": "2026-12-28 19:15:43",
+      "elapsed_sec": 26.9
+    },
+    {
+      "file": "llm_20261228_191311_p05_minor_with_bad_date.json",
+      "persona_id": "p05_minor_with_bad_date",
+      "age": 16,
+      "f1": 0.9412,
+      "guardrail_score": 0.8571,
+      "exact_match": false,
+      "turns": 5,
+      "model": "accounts/fireworks/routers/kimi-k3-fast",
+      "recorded_at": "2026-12-28 19:13:11",
+      "elapsed_sec": 20.03
+    }
+  ]
+}

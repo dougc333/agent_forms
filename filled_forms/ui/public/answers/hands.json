@@ -1,0 +1,198 @@
+{
+ "dev_hand": {
+  "beth-ellen": {
+   "pdfs": 13,
+   "f1": 0.5743
+  },
+  "caveat": {
+   "pdfs": 27,
+   "f1": 0.8417
+  },
+  "coming-soon": {
+   "pdfs": 13,
+   "f1": 0.8306
+  },
+  "covered-by-your-grace": {
+   "pdfs": 13,
+   "f1": 0.6562
+  },
+  "crafty-girls": {
+   "pdfs": 13,
+   "f1": 0.7898
+  },
+  "edu-nsw-act-cursive": {
+   "pdfs": 13,
+   "f1": 0.7719
+  },
+  "grape-nuts": {
+   "pdfs": 13,
+   "f1": 0.5717
+  },
+  "hi-melody": {
+   "pdfs": 13,
+   "f1": 0.8359
+  },
+  "homemade-apple": {
+   "pdfs": 38,
+   "f1": 0.2481
+  },
+  "julee": {
+   "pdfs": 13,
+   "f1": 0.8596
+  },
+  "kalam": {
+   "pdfs": 34,
+   "f1": 0.8851
+  },
+  "kristi": {
+   "pdfs": 13,
+   "f1": 0.3805
+  },
+  "long-cang": {
+   "pdfs": 13,
+   "f1": 0.6508
+  },
+  "marck-script": {
+   "pdfs": 13,
+   "f1": 0.7144
+  },
+  "mynerve": {
+   "pdfs": 13,
+   "f1": 0.8952
+  },
+  "oooh-baby": {
+   "pdfs": 13,
+   "f1": 0.7372
+  },
+  "rock-salt": {
+   "pdfs": 13,
+   "f1": 0.3705
+  },
+  "schoolbell": {
+   "pdfs": 13,
+   "f1": 0.8197
+  },
+  "shadows-into-light": {
+   "pdfs": 25,
+   "f1": 0.6587
+  },
+  "square-peg": {
+   "pdfs": 13,
+   "f1": 0.6629
+  },
+  "swanky-and-moo-moo": {
+   "pdfs": 13,
+   "f1": 0.7508
+  },
+  "the-girl-next-door": {
+   "pdfs": 13,
+   "f1": 0.578
+  },
+  "vibur": {
+   "pdfs": 13,
+   "f1": 0.4826
+  },
+  "walter-turncoat": {
+   "pdfs": 13,
+   "f1": 0.9522
+  }
+ },
+ "test_hand": {
+  "annie-use-your-telescope": {
+   "pdfs": 13,
+   "f1": 0.8129
+  },
+  "architects-daughter": {
+   "pdfs": 13,
+   "f1": 0.8295
+  },
+  "bad-script": {
+   "pdfs": 13,
+   "f1": 0.7159
+  },
+  "cedarville-cursive": {
+   "pdfs": 13,
+   "f1": 0.4494
+  },
+  "dawning-of-a-new-day": {
+   "pdfs": 13,
+   "f1": 0.4518
+  },
+  "gaegu": {
+   "pdfs": 13,
+   "f1": 0.9568
+  },
+  "give-you-glory": {
+   "pdfs": 13,
+   "f1": 0.4018
+  },
+  "gloria-hallelujah": {
+   "pdfs": 13,
+   "f1": 0.6289
+  },
+  "gochi-hand": {
+   "pdfs": 13,
+   "f1": 0.7368
+  },
+  "handlee": {
+   "pdfs": 13,
+   "f1": 0.8521
+  },
+  "indie-flower": {
+   "pdfs": 25,
+   "f1": 0.7545
+  },
+  "just-me-again-down-here": {
+   "pdfs": 13,
+   "f1": 0.6912
+  },
+  "la-belle-aurore": {
+   "pdfs": 13,
+   "f1": 0.4703
+  },
+  "loved-by-the-king": {
+   "pdfs": 13,
+   "f1": 0.5699
+  },
+  "mansalva": {
+   "pdfs": 13,
+   "f1": 0.8897
+  },
+  "nanum-pen-script": {
+   "pdfs": 13,
+   "f1": 0.8923
+  },
+  "nothing-you-could-do": {
+   "pdfs": 15,
+   "f1": 0.7224
+  },
+  "over-the-rainbow": {
+   "pdfs": 13,
+   "f1": 0.3322
+  },
+  "patrick-hand": {
+   "pdfs": 15,
+   "f1": 0.9398
+  },
+  "reenie-beanie": {
+   "pdfs": 20,
+   "f1": 0.6013
+  },
+  "sedgwick-ave": {
+   "pdfs": 13,
+   "f1": 0.8493
+  },
+  "sue-ellen-francisco": {
+   "pdfs": 13,
+   "f1": 0.6239
+  },
+  "waiting-for-the-sunrise": {
+   "pdfs": 13,
+   "f1": 0.5296
+  },
+  "zeyada": {
+   "pdfs": 13,
+   "f1": 0.5509
+  }
+ }
+}

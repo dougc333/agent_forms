@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import StateMachineGraph from './StateMachineGraph'
 
 type DataMode = 'onpolicy' | 'offpolicy'
+type ActiveTab = 'simulator' | 'state_machine'
 
 interface GuardrailStat {
   id: string
@@ -177,6 +179,7 @@ function PolicyChart({ history, selectedPolicy, onSelect }: {
 }
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('simulator')
   const [status, setStatus] = useState<StatusResponse | null>(null)
   const [dataMode, setDataMode] = useState<DataMode>('onpolicy')
   const [selectedPolicy, setSelectedPolicy] = useState<string>('pi_4')
@@ -186,27 +189,64 @@ export default function App() {
   const [selectedModel, setSelectedModel] = useState<string>('accounts/fireworks/routers/kimi-k3-fast')
   const [selectedRecFile, setSelectedRecFile] = useState<string>('')
   const [replayEp, setReplayEp] = useState<(EpisodeGrade & { model?: string; elapsed_sec?: number; recorded_at?: string; recording_file?: string }) | null>(null)
+  const [staticMode, setStaticMode] = useState<boolean>(false)
 
   useEffect(() => {
     let active = true
-    const poll = async () => {
+    let intervalId: number | undefined
+
+    const loadStatic = async (mode: DataMode) => {
       try {
-        const [res, lres] = await Promise.all([fetch('/api/status'), fetch('/api/llm/status')])
-        if (res.ok && active) setStatus(await res.json())
-        if (lres.ok && active) {
-          const ld: LLMStatusResponse = await lres.json()
+        const [sRes, lRes] = await Promise.all([
+          fetch(`/saved/${mode}/status.json`),
+          fetch('/saved/llm/status.json'),
+        ])
+        if (sRes.ok && active) setStatus(await sRes.json())
+        if (lRes.ok && active) {
+          const ld: LLMStatusResponse = await lRes.json()
           setLlmStatus(ld)
           const recs = ld.recordings ?? []
-          if (!selectedRecFile && recs.length > 0) {
-            setSelectedRecFile(recs[0].file)
+          if (recs.length > 0) {
+            setSelectedRecFile((prev) => prev || recs[0].file)
           }
         }
       } catch { /* ignore */ }
     }
-    poll()
-    const id = setInterval(poll, 800)
-    return () => { active = false; clearInterval(id) }
-  }, [selectedRecFile])
+
+    const pollLive = async () => {
+      try {
+        const [res, lres] = await Promise.all([fetch('/api/status'), fetch('/api/llm/status')])
+        const isJson = (res.headers.get('content-type') ?? '').includes('application/json')
+        if (!res.ok || !isJson) {
+          if (active) {
+            setStaticMode(true)
+            if (intervalId !== undefined) window.clearInterval(intervalId)
+            await loadStatic('onpolicy')
+          }
+          return
+        }
+        if (active) setStatus(await res.json())
+        if (lres.ok && active && (lres.headers.get('content-type') ?? '').includes('application/json')) {
+          const ld: LLMStatusResponse = await lres.json()
+          setLlmStatus(ld)
+          const recs = ld.recordings ?? []
+          if (recs.length > 0) {
+            setSelectedRecFile((prev) => prev || recs[0].file)
+          }
+        }
+      } catch {
+        if (active) {
+          setStaticMode(true)
+          if (intervalId !== undefined) window.clearInterval(intervalId)
+          await loadStatic('onpolicy')
+        }
+      }
+    }
+
+    void pollLive()
+    intervalId = window.setInterval(() => { void pollLive() }, 800)
+    return () => { active = false; if (intervalId !== undefined) window.clearInterval(intervalId) }
+  }, [])
 
   useEffect(() => {
     const newest = llmStatus?.latest?.recording_file
@@ -218,15 +258,24 @@ export default function App() {
   useEffect(() => {
     if (!selectedRecFile) return
     let active = true
-    fetch(`/api/llm/recordings/${encodeURIComponent(selectedRecFile)}`)
+    const url = staticMode
+      ? `/saved/llm/recordings/${encodeURIComponent(selectedRecFile)}`
+      : `/api/llm/recordings/${encodeURIComponent(selectedRecFile)}`
+    fetch(url)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (active && d) setReplayEp(d) })
       .catch(() => {})
     return () => { active = false }
-  }, [selectedRecFile, llmStatus?.recordings?.length])
+  }, [selectedRecFile, llmStatus?.recordings?.length, staticMode])
 
   const handleRun2LLM = async () => {
     const pid = activeEp?.persona_id ?? selectedPersona
+    if (staticMode) {
+      const recs = llmStatus?.recordings ?? []
+      const match = recs.find((r) => r.persona_id === pid) ?? recs[0]
+      if (match) setSelectedRecFile(match.file)
+      return
+    }
     const res = await fetch(
       `/api/llm/run?persona_id=${encodeURIComponent(pid)}&model=${encodeURIComponent(selectedModel)}`,
       { method: 'POST' }
@@ -243,12 +292,16 @@ export default function App() {
   useEffect(() => {
     if (!activePolicyId) return
     let active = true
-    fetch(`/api/episodes/${activePolicyId}`)
+    const mode = status?.data_mode ?? dataMode
+    const url = staticMode
+      ? `/saved/${mode}/episodes/${activePolicyId}.json`
+      : `/api/episodes/${activePolicyId}`
+    fetch(url)
       .then((r) => (r.ok ? r.json() : []))
       .then((eps: EpisodeGrade[]) => { if (active) setEpisodes(eps) })
       .catch(() => {})
     return () => { active = false }
-  }, [activePolicyId, history.length, status?.data_mode])
+  }, [activePolicyId, history.length, status?.data_mode, staticMode, dataMode])
 
   const activeEp = episodes.find((e) => e.persona_id === selectedPersona) ?? episodes[0]
   const isRunning = status?.status === 'running'
@@ -257,6 +310,36 @@ export default function App() {
 
   const handleStart = async (runDataMode: DataMode = dataMode) => {
     setDataMode(runDataMode)
+    if (staticMode) {
+      const res = await fetch(`/saved/${runDataMode}/status.json`)
+      if (!res.ok) return
+      const full: StatusResponse = await res.json()
+      const steps = full.history ?? []
+      setStatus({
+        status: 'running',
+        data_mode: runDataMode,
+        phase: `[${runDataMode}] Starting...`,
+        history: [],
+        held_out_summary: null,
+        error: null,
+        logs: [],
+      })
+      steps.forEach((_, idx) => {
+        window.setTimeout(() => {
+          const isLast = idx === steps.length - 1
+          setStatus({
+            status: isLast ? 'done' : 'running',
+            data_mode: runDataMode,
+            phase: isLast ? 'Completed' : `[${runDataMode}] Running ${steps[idx].policy}...`,
+            history: steps.slice(0, idx + 1),
+            held_out_summary: isLast ? full.held_out_summary : null,
+            error: null,
+            logs: full.logs.slice(0, isLast ? full.logs.length : (idx + 1) * 2),
+          })
+        }, (idx + 1) * 220)
+      })
+      return
+    }
     const res = await fetch(`/api/start?data_mode=${runDataMode}`, { method: 'POST' })
     if (res.ok) setStatus(await res.json())
   }
@@ -292,6 +375,29 @@ export default function App() {
         </div>
       </header>
 
+      <nav className="tab-bar" aria-label="Views">
+        <button
+          className={`tab-btn ${activeTab === 'simulator' ? 'active' : ''}`}
+          onClick={() => setActiveTab('simulator')}
+        >
+          Simulator &amp; Guardrails
+        </button>
+        <button
+          className={`tab-btn ${activeTab === 'state_machine' ? 'active' : ''}`}
+          onClick={() => setActiveTab('state_machine')}
+        >
+          Policy State Machine Graph
+        </button>
+      </nav>
+
+      {activeTab === 'state_machine' ? (
+        <StateMachineGraph
+          activePolicy={activePolicyId ?? selectedPolicy}
+          onSelectPolicy={setSelectedPolicy}
+          dataMode={activeDataMode}
+        />
+      ) : (
+        <>
       <section className="kpi-grid">
         <div className="kpi">
           <div className="kpi-label">Rollout Mode</div>
@@ -630,6 +736,8 @@ export default function App() {
             </tbody>
           </table>
         </section>
+      )}
+        </>
       )}
     </div>
   )
