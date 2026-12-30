@@ -1,0 +1,538 @@
+{
+ "id": "dev_02_uhc_medical",
+ "form": "uhc_medical",
+ "style": "hand",
+ "font": "homemade-apple",
+ "person": {
+  "id": "dev_02",
+  "split": "dev",
+  "name": "Marcus Oyelaran",
+  "age": 52,
+  "country": "USA",
+  "tags": [
+   "other_insurance"
+  ]
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [],
+ "fields": {
+  "member.id": {
+   "value": "7774008573",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    38.7,
+    31.4,
+    211.4,
+    48.8
+   ],
+   "one_box_per_letter": true
+  },
+  "member.group_number": {
+   "value": "3980921",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    352.9,
+    31.2,
+    463.1,
+    48.6
+   ],
+   "one_box_per_letter": true
+  },
+  "patient.name": {
+   "value": "Oyelaran, Marcus",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    38.1,
+    85.2,
+    321.1,
+    102.8
+   ]
+  },
+  "patient.date_of_birth": {
+   "value": "04/19/1974",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    352.8,
+    87.1,
+    508.1,
+    102.5
+   ],
+   "iso": "1974-04-19",
+   "one_box_per_letter": true
+  },
+  "patient.address": {
+   "value": "516 Old Mill Rd",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    38.1,
+    111.3,
+    321.1,
+    128.9
+   ]
+  },
+  "patient.gender": {
+   "value": "F",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    409.8,
+    115.1,
+    418.0,
+    123.4
+   ]
+  },
+  "patient.city": {
+   "value": "Denver",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    38.1,
+    139.3,
+    195.9,
+    156.9
+   ]
+  },
+  "patient.state": {
+   "value": "CO",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    205.3,
+    139.7,
+    236.1,
+    155.6
+   ],
+   "one_box_per_letter": true
+  },
+  "patient.postal_code": {
+   "value": "80202",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    242.1,
+    139.7,
+    321.5,
+    155.1
+   ],
+   "one_box_per_letter": true
+  },
+  "patient.new_address": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    415.9,
+    136.9,
+    424.1,
+    145.2
+   ]
+  },
+  "patient.phone": {
+   "value": "(303) 555-0146",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    44.7,
+    167.1,
+    223.2,
+    182.0
+   ],
+   "one_box_per_letter": true
+  },
+  "patient.relationship": {
+   "value": "Spouse/Partner",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    483.3,
+    146.4,
+    491.6,
+    154.7
+   ]
+  },
+  "policyholder.name": {
+   "value": "Oyelaran, Dana",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    217.1,
+    322.1,
+    234.7
+   ]
+  },
+  "policyholder.phone": {
+   "value": "(206) 555-0126",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    358.9,
+    220.0,
+    537.4,
+    234.9
+   ],
+   "one_box_per_letter": true
+  },
+  "policyholder.address": {
+   "value": "516 Old Mill Rd",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    243.2,
+    322.1,
+    260.8
+   ]
+  },
+  "policyholder.date_of_birth": {
+   "value": "05/17/1971",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    353.3,
+    252.6,
+    508.6,
+    268.0
+   ],
+   "iso": "1971-05-17",
+   "one_box_per_letter": true
+  },
+  "policyholder.city": {
+   "value": "Denver",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    269.7,
+    196.9,
+    287.3
+   ]
+  },
+  "policyholder.state": {
+   "value": "CO",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    205.3,
+    271.7,
+    236.1,
+    287.6
+   ],
+   "one_box_per_letter": true
+  },
+  "policyholder.postal_code": {
+   "value": "80202",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    242.1,
+    271.7,
+    321.5,
+    287.1
+   ],
+   "one_box_per_letter": true
+  },
+  "policyholder.new_address": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    442.2,
+    279.8,
+    450.4,
+    288.1
+   ]
+  },
+  "provider.name": {
+   "value": "Dr. Samuel Okafor",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    321.1,
+    322.1,
+    338.7
+   ]
+  },
+  "provider.tax_id": {
+   "value": "00-0000942",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    351.2,
+    321.1,
+    592.7,
+    338.7
+   ]
+  },
+  "provider.npi": {
+   "value": "0000003405",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    346.9,
+    322.1,
+    364.5
+   ]
+  },
+  "provider.facility": {
+   "value": "Harbor Family Practice",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    351.7,
+    346.9,
+    593.2,
+    364.5
+   ]
+  },
+  "provider.address": {
+   "value": "206 Old Mill Rd",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.1,
+    372.7,
+    323.1,
+    390.3
+   ]
+  },
+  "provider.service_address": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    351.7,
+    372.7,
+    593.2,
+    390.3
+   ]
+  },
+  "provider.city": {
+   "value": "Denver",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    399.2,
+    196.9,
+    416.8
+   ]
+  },
+  "provider.state": {
+   "value": "CO",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    202.3,
+    401.1,
+    233.1,
+    417.0
+   ],
+   "one_box_per_letter": true
+  },
+  "provider.postal_code": {
+   "value": "80202",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    242.1,
+    401.1,
+    321.5,
+    416.5
+   ],
+   "one_box_per_letter": true
+  },
+  "provider.phone": {
+   "value": "(303) 555-0139",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    359.9,
+    401.1,
+    538.4,
+    416.5
+   ],
+   "one_box_per_letter": true
+  },
+  "accident.date": {
+   "value": null,
+   "kind": "date",
+   "page": 2,
+   "box": [
+    112.7,
+    439.8,
+    268.0,
+    455.2
+   ],
+   "one_box_per_letter": true
+  },
+  "accident.type": {
+   "value": null,
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    426.2,
+    444.9,
+    503.9,
+    453.1
+   ]
+  },
+  "accident.description": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    468.2,
+    590.7,
+    516.7
+   ]
+  },
+  "other_insurance.has": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    238.8,
+    537.2,
+    247.1,
+    545.5
+   ]
+  },
+  "other_insurance.person": {
+   "value": "Oyelaran, Marcus",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    561.0,
+    388.9,
+    578.6
+   ]
+  },
+  "other_insurance.date_of_birth": {
+   "value": "04/19/1974",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    402.6,
+    563.7,
+    557.9,
+    579.1
+   ],
+   "iso": "1974-04-19",
+   "one_box_per_letter": true
+  },
+  "other_insurance.carrier": {
+   "value": "Evergreen Mutual",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    39.1,
+    589.8,
+    194.8,
+    607.4
+   ]
+  },
+  "other_insurance.policy_number": {
+   "value": "H4545059",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    204.0,
+    589.8,
+    390.2,
+    607.4
+   ]
+  },
+  "other_insurance.employer": {
+   "value": "Hotel Miramar",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    402.7,
+    589.8,
+    588.8,
+    607.4
+   ]
+  },
+  "other_insurance.effective": {
+   "value": "11/21/2025",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    38.7,
+    618.2,
+    194.0,
+    633.6
+   ],
+   "iso": "2025-11-21",
+   "one_box_per_letter": true
+  },
+  "other_insurance.cancelled": {
+   "value": null,
+   "kind": "date",
+   "page": 2,
+   "box": [
+    205.0,
+    618.2,
+    360.6,
+    633.9
+   ],
+   "one_box_per_letter": true
+  },
+  "other_insurance.eob": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    494.4,
+    620.6,
+    502.7,
+    628.9
+   ]
+  },
+  "benefits.pay_provider": {
+   "value": null,
+   "kind": "check",
+   "page": 2,
+   "box": [
+    39.3,
+    660.7,
+    48.5,
+    669.6
+   ]
+  },
+  "signed.name": {
+   "value": "Marcus Oyelaran",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    83.3,
+    701.1,
+    391.1,
+    716.5
+   ]
+  },
+  "signed.date": {
+   "value": "08/23/2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    431.5,
+    700.5,
+    585.8,
+    715.9
+   ],
+   "iso": "2026-08-23",
+   "one_box_per_letter": true
+  }
+ }
+}

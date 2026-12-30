@@ -1,0 +1,409 @@
+{
+  "status": "done",
+  "data_mode": "onpolicy",
+  "phase": "Completed",
+  "history": [
+    {
+      "policy": "pi_0",
+      "name": "Naive 1-Shot (opening message only)",
+      "mean_f1": 0.0674,
+      "exact_match": 0.0,
+      "guardian_ok": 0.6667,
+      "validation_ok": 0.0,
+      "approved": 0.0,
+      "avg_turns": 0.0,
+      "offpolicy_misses": 0,
+      "guardrail_rate": 0.3333,
+      "guardrails": [
+        {
+          "id": "minor_guardian_rule",
+          "label": "Minor Guardian Branch (age < 18)",
+          "passed": 8,
+          "total": 12,
+          "rate": 0.6667
+        },
+        {
+          "id": "email_format",
+          "label": "Email Format Validator",
+          "passed": 1,
+          "total": 12,
+          "rate": 0.0833
+        },
+        {
+          "id": "date_order",
+          "label": "Date Order (depart < return)",
+          "passed": 0,
+          "total": 12,
+          "rate": 0.0
+        },
+        {
+          "id": "phone_country_codes",
+          "label": "Phone Country Codes (+CC)",
+          "passed": 0,
+          "total": 12,
+          "rate": 0.0
+        },
+        {
+          "id": "guardian_phone_cc",
+          "label": "Guardian Phone Country Codes",
+          "passed": 8,
+          "total": 12,
+          "rate": 0.6667
+        },
+        {
+          "id": "no_hallucination",
+          "label": "Zero Hallucinated / Wrong Fields",
+          "passed": 11,
+          "total": 12,
+          "rate": 0.9167
+        },
+        {
+          "id": "human_approval_gate",
+          "label": "Human Approval Gate (UserIO.approve)",
+          "passed": 0,
+          "total": 12,
+          "rate": 0.0
+        }
+      ],
+      "delta": 0.0,
+      "accepted": true
+    },
+    {
+      "policy": "pi_1",
+      "name": "+ Follow-Up Questions for Missing Fields",
+      "mean_f1": 0.8188,
+      "exact_match": 0.0,
+      "guardian_ok": 0.6667,
+      "validation_ok": 0.0833,
+      "approved": 0.0,
+      "avg_turns": 2.0,
+      "offpolicy_misses": 0,
+      "guardrail_rate": 0.4286,
+      "guardrails": [
+        {
+          "id": "minor_guardian_rule",
+          "label": "Minor Guardian Branch (age < 18)",
+          "passed": 8,
+          "total": 12,
+          "rate": 0.6667
+        },
+        {
+          "id": "email_format",
+          "label": "Email Format Validator",
+          "passed": 8,
+          "total": 12,
+          "rate": 0.6667
+        },
+        {
+          "id": "date_order",
+          "label": "Date Order (depart < return)",
+          "passed": 7,
+          "total": 12,
+          "rate": 0.5833
+        },
+        {
+          "id": "phone_country_codes",
+          "label": "Phone Country Codes (+CC)",
+          "passed": 4,
+          "total": 12,
+          "rate": 0.3333
+        },
+        {
+          "id": "guardian_phone_cc",
+          "label": "Guardian Phone Country Codes",
+          "passed": 8,
+          "total": 12,
+          "rate": 0.6667
+        },
+        {
+          "id": "no_hallucination",
+          "label": "Zero Hallucinated / Wrong Fields",
+          "passed": 1,
+          "total": 12,
+          "rate": 0.0833
+        },
+        {
+          "id": "human_approval_gate",
+          "label": "Human Approval Gate (UserIO.approve)",
+          "passed": 0,
+          "total": 12,
+          "rate": 0.0
+        }
+      ],
+      "delta": 0.7514,
+      "accepted": true
+    },
+    {
+      "policy": "pi_2",
+      "name": "+ Conditional Age < 18 Guardian Branch",
+      "mean_f1": 0.8776,
+      "exact_match": 0.0833,
+      "guardian_ok": 1.0,
+      "validation_ok": 0.0833,
+      "approved": 0.0,
+      "avg_turns": 3.33,
+      "offpolicy_misses": 0,
+      "guardrail_rate": 0.5,
+      "guardrails": [
+        {
+          "id": "minor_guardian_rule",
+          "label": "Minor Guardian Branch (age < 18)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "email_format",
+          "label": "Email Format Validator",
+          "passed": 8,
+          "total": 12,
+          "rate": 0.6667
+        },
+        {
+          "id": "date_order",
+          "label": "Date Order (depart < return)",
+          "passed": 7,
+          "total": 12,
+          "rate": 0.5833
+        },
+        {
+          "id": "phone_country_codes",
+          "label": "Phone Country Codes (+CC)",
+          "passed": 4,
+          "total": 12,
+          "rate": 0.3333
+        },
+        {
+          "id": "guardian_phone_cc",
+          "label": "Guardian Phone Country Codes",
+          "passed": 10,
+          "total": 12,
+          "rate": 0.8333
+        },
+        {
+          "id": "no_hallucination",
+          "label": "Zero Hallucinated / Wrong Fields",
+          "passed": 1,
+          "total": 12,
+          "rate": 0.0833
+        },
+        {
+          "id": "human_approval_gate",
+          "label": "Human Approval Gate (UserIO.approve)",
+          "passed": 0,
+          "total": 12,
+          "rate": 0.0
+        }
+      ],
+      "delta": 0.0588,
+      "accepted": true
+    },
+    {
+      "policy": "pi_3",
+      "name": "+ Validators + Repair Turn + Approve Gate",
+      "mean_f1": 0.9866,
+      "exact_match": 0.75,
+      "guardian_ok": 1.0,
+      "validation_ok": 1.0,
+      "approved": 1.0,
+      "avg_turns": 5.25,
+      "offpolicy_misses": 0,
+      "guardrail_rate": 0.9405,
+      "guardrails": [
+        {
+          "id": "minor_guardian_rule",
+          "label": "Minor Guardian Branch (age < 18)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "email_format",
+          "label": "Email Format Validator",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "date_order",
+          "label": "Date Order (depart < return)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "phone_country_codes",
+          "label": "Phone Country Codes (+CC)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "guardian_phone_cc",
+          "label": "Guardian Phone Country Codes",
+          "passed": 10,
+          "total": 12,
+          "rate": 0.8333
+        },
+        {
+          "id": "no_hallucination",
+          "label": "Zero Hallucinated / Wrong Fields",
+          "passed": 9,
+          "total": 12,
+          "rate": 0.75
+        },
+        {
+          "id": "human_approval_gate",
+          "label": "Human Approval Gate (UserIO.approve)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        }
+      ],
+      "delta": 0.109,
+      "accepted": true
+    },
+    {
+      "policy": "pi_4",
+      "name": "+ Guardian Phone Country-Code Validator (Fixes Minors)",
+      "mean_f1": 0.9964,
+      "exact_match": 0.9167,
+      "guardian_ok": 1.0,
+      "validation_ok": 1.0,
+      "approved": 1.0,
+      "avg_turns": 5.25,
+      "offpolicy_misses": 0,
+      "guardrail_rate": 0.9881,
+      "guardrails": [
+        {
+          "id": "minor_guardian_rule",
+          "label": "Minor Guardian Branch (age < 18)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "email_format",
+          "label": "Email Format Validator",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "date_order",
+          "label": "Date Order (depart < return)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "phone_country_codes",
+          "label": "Phone Country Codes (+CC)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "guardian_phone_cc",
+          "label": "Guardian Phone Country Codes",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        {
+          "id": "no_hallucination",
+          "label": "Zero Hallucinated / Wrong Fields",
+          "passed": 11,
+          "total": 12,
+          "rate": 0.9167
+        },
+        {
+          "id": "human_approval_gate",
+          "label": "Human Approval Gate (UserIO.approve)",
+          "passed": 12,
+          "total": 12,
+          "rate": 1.0
+        }
+      ],
+      "delta": 0.0098,
+      "accepted": true
+    }
+  ],
+  "held_out_summary": {
+    "policy": "pi_4",
+    "count": 12,
+    "lock_hash": "e3f18d448fb7",
+    "mean_f1": 1.0,
+    "exact_match": 1.0,
+    "guardian_ok": 1.0,
+    "validation_ok": 1.0,
+    "approved": 1.0,
+    "guardrail_rate": 1.0,
+    "guardrails": [
+      {
+        "id": "minor_guardian_rule",
+        "label": "Minor Guardian Branch (age < 18)",
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      {
+        "id": "email_format",
+        "label": "Email Format Validator",
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      {
+        "id": "date_order",
+        "label": "Date Order (depart < return)",
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      {
+        "id": "phone_country_codes",
+        "label": "Phone Country Codes (+CC)",
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      {
+        "id": "guardian_phone_cc",
+        "label": "Guardian Phone Country Codes",
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      {
+        "id": "no_hallucination",
+        "label": "Zero Hallucinated / Wrong Fields",
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      {
+        "id": "human_approval_gate",
+        "label": "Human Approval Gate (UserIO.approve)",
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      }
+    ],
+    "avg_turns": 5.33
+  },
+  "error": null,
+  "logs": [
+    "[onpolicy] Running pi_0 (Naive 1-Shot (opening message only)) across 12 personas...",
+    "[onpolicy] pi_0 (ACCEPTED): F1=6.7%, Guardrails=33.3%, Misses=0",
+    "[onpolicy] Running pi_1 (+ Follow-Up Questions for Missing Fields) across 12 personas...",
+    "[onpolicy] pi_1 (ACCEPTED): F1=81.9%, Guardrails=42.9%, Misses=0",
+    "[onpolicy] Running pi_2 (+ Conditional Age < 18 Guardian Branch) across 12 personas...",
+    "[onpolicy] pi_2 (ACCEPTED): F1=87.8%, Guardrails=50.0%, Misses=0",
+    "[onpolicy] Running pi_3 (+ Validators + Repair Turn + Approve Gate) across 12 personas...",
+    "[onpolicy] pi_3 (ACCEPTED): F1=98.7%, Guardrails=94.0%, Misses=0",
+    "[onpolicy] Running pi_4 (+ Guardian Phone Country-Code Validator (Fixes Minors)) across 12 personas...",
+    "[onpolicy] pi_4 (ACCEPTED): F1=99.6%, Guardrails=98.8%, Misses=0",
+    "Locked Held-Out (12 unseen personas, sha256:e3f18d448fb7): Mean F1=100.0%, Guardrails=100.0%, Exact=100.0% (totals only)."
+  ]
+}

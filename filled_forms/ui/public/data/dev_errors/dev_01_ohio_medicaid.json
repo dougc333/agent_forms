@@ -1,0 +1,355 @@
+{
+ "id": "dev_01_ohio_medicaid",
+ "form": "ohio_medicaid",
+ "style": "errors",
+ "font": "helvetica",
+ "person": {
+  "id": "dev_01",
+  "split": "dev",
+  "name": "Elena Vance",
+  "age": 34,
+  "country": "USA",
+  "tags": []
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [
+  [
+   "applicant.city",
+   "applicant.postal_code"
+  ]
+ ],
+ "fields": {
+  "applicant.first_name": {
+   "value": "Elena",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    27.8,
+    109.9,
+    196.8,
+    129.4
+   ]
+  },
+  "applicant.last_name": {
+   "value": "Vance",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    198.6,
+    109.9,
+    358.8,
+    129.4
+   ]
+  },
+  "applicant.medicaid_number": {
+   "value": "000037476974",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.6,
+    109.9,
+    511.8,
+    129.4
+   ]
+  },
+  "applicant.county": {
+   "value": "Lucas",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    513.6,
+    109.9,
+    583.8,
+    129.4
+   ]
+  },
+  "applicant.address": {
+   "value": "113 Fenwick Ln",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    27.8,
+    140.4,
+    304.8,
+    160.0
+   ]
+  },
+  "applicant.city": {
+   "value": "30303",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    306.6,
+    140.4,
+    457.8,
+    160.0
+   ]
+  },
+  "applicant.state": {
+   "value": "GA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    459.6,
+    140.4,
+    511.8,
+    160.0
+   ]
+  },
+  "applicant.postal_code": {
+   "value": "Atlanta",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    513.6,
+    140.4,
+    583.8,
+    160.0
+   ]
+  },
+  "authority.until": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    141.8,
+    185.4,
+    251.4,
+    199.6
+   ]
+  },
+  "representative.name": {
+   "value": "Mark Lin",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    27.8,
+    218.0,
+    264.4,
+    237.6
+   ]
+  },
+  "representative.title": {
+   "value": "Case worker",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    266.2,
+    218.0,
+    430.8,
+    237.6
+   ]
+  },
+  "representative.company": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    432.6,
+    218.0,
+    583.8,
+    237.6
+   ]
+  },
+  "representative.home_phone": {
+   "value": "+1 614 555 0104",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    27.8,
+    248.6,
+    196.8,
+    268.1
+   ]
+  },
+  "representative.work_phone": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    198.6,
+    248.6,
+    358.8,
+    268.1
+   ]
+  },
+  "representative.email": {
+   "value": "mark.lin@example.com",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    360.6,
+    248.6,
+    583.8,
+    268.1
+   ]
+  },
+  "representative.address": {
+   "value": "883 Harbor View Dr",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    27.8,
+    279.1,
+    304.8,
+    298.6
+   ]
+  },
+  "representative.city": {
+   "value": "Columbus",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    306.6,
+    279.1,
+    462.4,
+    298.6
+   ]
+  },
+  "representative.state": {
+   "value": "OH",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    464.2,
+    279.1,
+    511.8,
+    298.6
+   ]
+  },
+  "representative.postal_code": {
+   "value": "43215",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    513.6,
+    279.1,
+    583.8,
+    298.6
+   ]
+  },
+  "allow.everything": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 1,
+   "box": [
+    33.0,
+    329.9,
+    44.9,
+    341.8
+   ]
+  },
+  "allow.application": {
+   "value": null,
+   "kind": "check",
+   "page": 1,
+   "box": [
+    48.2,
+    399.0,
+    60.1,
+    410.9
+   ]
+  },
+  "allow.hearing": {
+   "value": null,
+   "kind": "check",
+   "page": 1,
+   "box": [
+    305.2,
+    399.0,
+    317.0,
+    410.9
+   ]
+  },
+  "allow.verifications": {
+   "value": null,
+   "kind": "check",
+   "page": 1,
+   "box": [
+    48.2,
+    414.5,
+    60.1,
+    426.4
+   ]
+  },
+  "allow.correspondence": {
+   "value": null,
+   "kind": "check",
+   "page": 1,
+   "box": [
+    304.6,
+    414.5,
+    316.4,
+    426.4
+   ]
+  },
+  "allow.information": {
+   "value": null,
+   "kind": "check",
+   "page": 1,
+   "box": [
+    47.8,
+    427.9,
+    59.6,
+    439.8
+   ]
+  },
+  "allow.other": {
+   "value": null,
+   "kind": "check",
+   "page": 1,
+   "box": [
+    47.5,
+    454.9,
+    59.4,
+    466.8
+   ]
+  },
+  "allow.other_text": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    164.2,
+    455.6,
+    578.8,
+    469.6
+   ]
+  },
+  "signed.applicant_date": {
+   "value": "08/09/2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    495.7,
+    636.1,
+    583.7,
+    661.4
+   ],
+   "iso": "2026-08-09"
+  },
+  "signed.representative_title": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    279.6,
+    672.6,
+    493.7,
+    697.9
+   ]
+  },
+  "signed.representative_date": {
+   "value": "08/10/2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    495.7,
+    672.6,
+    583.7,
+    697.9
+   ],
+   "iso": "2026-08-10"
+  }
+ }
+}

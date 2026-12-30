@@ -1,0 +1,23 @@
+{
+ "beneficiary.name": "Elena Vance",
+ "beneficiary.medicare_number": "0AA0-AA0-AA54",
+ "appeal.item": "MRI scan",
+ "appeal.service_date": "07/06/2026",
+ "appeal.notice_date": "08/05/2026",
+ "appeal.late_reason": null,
+ "appeal.contractor": "Example Medicare Services",
+ "appeal.overpayment": "No",
+ "appeal.why": "The item was billed under the wrong date",
+ "appeal.more": "Please see the attached letter from my doctor. It explains the diagnosis and why the treatment could not wait until the next visit in the spring.",
+ "evidence.has": "Checked",
+ "evidence.none": null,
+ "appellant.type": "Representative",
+ "appellant.email": "elena.vance@example.com",
+ "appellant.name": "Carla Ruiz",
+ "appellant.address": "113 Fenwick Ln",
+ "appellant.city": "Atlanta",
+ "appellant.state": "GA",
+ "appellant.postal_code": "30303",
+ "appellant.phone": "+1 404 555 0150",
+ "appeal.date": "09/04/2026"
+}

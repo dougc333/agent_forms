@@ -1,0 +1,10 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/specs", "destination": "/api/specs.json" },
+    { "source": "/api/review", "destination": "/api/review.json" },
+    { "source": "/((?!api/|assets/|data/|answers/|replay/|forms/|EXPERIMENTS\\.jsonl|sendback).*)", "destination": "/index.html" }
+  ]
+}

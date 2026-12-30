@@ -1,0 +1,258 @@
+{
+ "id": "dev_02_medicare_appeal",
+ "form": "medicare_appeal",
+ "style": "errors",
+ "font": "helvetica",
+ "person": {
+  "id": "dev_02",
+  "split": "dev",
+  "name": "Marcus Oyelaran",
+  "age": 52,
+  "country": "USA",
+  "tags": [
+   "other_insurance"
+  ]
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [
+  [
+   "beneficiary.name",
+   "appeal.service_date"
+  ]
+ ],
+ "fields": {
+  "beneficiary.name": {
+   "value": "08/31/2026",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    37.2,
+    89.5,
+    576.0,
+    107.3
+   ]
+  },
+  "beneficiary.medicare_number": {
+   "value": "0AA0-AA0-AA62",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.6,
+    116.4,
+    269.9,
+    135.5
+   ]
+  },
+  "appeal.item": {
+   "value": "Home oxygen",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    271.7,
+    116.4,
+    575.5,
+    135.5
+   ]
+  },
+  "appeal.service_date": {
+   "value": "Marcus Oyelaran",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    36.6,
+    144.7,
+    269.9,
+    165.0
+   ]
+  },
+  "appeal.notice_date": {
+   "value": "09/30/2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    363.6,
+    147.2,
+    575.8,
+    165.0
+   ],
+   "iso": "2026-09-30"
+  },
+  "appeal.late_reason": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.7,
+    177.0,
+    576.5,
+    251.3
+   ]
+  },
+  "appeal.contractor": {
+   "value": "Example Medicare Services",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.6,
+    266.9,
+    395.9,
+    292.8
+   ]
+  },
+  "appeal.overpayment": {
+   "value": "No",
+   "kind": "choice",
+   "page": 1,
+   "box": [
+    430.1,
+    278.2,
+    437.8,
+    285.8
+   ]
+  },
+  "appeal.why": {
+   "value": "The item was billed under the wrong date",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.0,
+    304.3,
+    576.1,
+    378.7
+   ]
+  },
+  "appeal.more": {
+   "value": "Please see the attached letter from my doctor. It explains the diagnosis and why the treatment could not wait until the next visit in the spring.",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.1,
+    393.2,
+    576.5,
+    467.1
+   ]
+  },
+  "evidence.has": {
+   "value": null,
+   "kind": "check",
+   "page": 1,
+   "box": [
+    39.8,
+    472.3,
+    47.7,
+    479.6
+   ]
+  },
+  "evidence.none": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 1,
+   "box": [
+    400.1,
+    472.3,
+    408.4,
+    480.2
+   ]
+  },
+  "appellant.type": {
+   "value": "Beneficiary",
+   "kind": "choice",
+   "page": 1,
+   "box": [
+    38.2,
+    526.8,
+    47.1,
+    535.2
+   ]
+  },
+  "appellant.email": {
+   "value": "marcus.oyelaran@example.com",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    271.7,
+    523.3,
+    576.2,
+    542.9
+   ]
+  },
+  "appellant.name": {
+   "value": "Marcus Oyelaran",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    35.6,
+    551.9,
+    576.5,
+    570.8
+   ]
+  },
+  "appellant.address": {
+   "value": "516 Old Mill Rd",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.7,
+    582.3,
+    576.8,
+    600.7
+   ]
+  },
+  "appellant.city": {
+   "value": "Denver",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.6,
+    611.5,
+    400.9,
+    632.2
+   ]
+  },
+  "appellant.state": {
+   "value": "CO",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    402.7,
+    611.5,
+    468.6,
+    632.2
+   ]
+  },
+  "appellant.postal_code": {
+   "value": "80202",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    470.4,
+    611.5,
+    576.2,
+    632.2
+   ]
+  },
+  "appellant.phone": {
+   "value": "+1 303 555 0146",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    36.6,
+    641.4,
+    305.2,
+    662.2
+   ]
+  },
+  "appeal.date": {
+   "value": "10/30/2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    307.0,
+    641.4,
+    575.5,
+    662.2
+   ],
+   "iso": "2026-10-30"
+  }
+ }
+}

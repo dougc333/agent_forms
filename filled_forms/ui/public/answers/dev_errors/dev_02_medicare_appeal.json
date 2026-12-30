@@ -1,0 +1,23 @@
+{
+ "beneficiary.name": "08/31/2026",
+ "beneficiary.medicare_number": "0AA0-AA0-AA62",
+ "appeal.item": "Home oxygen",
+ "appeal.service_date": "Marcus Oyelaran",
+ "appeal.notice_date": "09/30/2026",
+ "appeal.late_reason": null,
+ "appeal.contractor": "Example Medicare Services",
+ "appeal.overpayment": "No",
+ "appeal.why": "The item was billed under the wrong date",
+ "appeal.more": "Please see the attached letter from my doctor. It explains the diagnosis and why the treatment could not wait until the next visit in the spring.",
+ "evidence.has": null,
+ "evidence.none": "Checked",
+ "appellant.type": "Beneficiary",
+ "appellant.email": "marcus.oyelaran@example.com",
+ "appellant.name": "Marcus Oyelaran",
+ "appellant.address": "516 Old Mill Rd",
+ "appellant.city": "Denver",
+ "appellant.state": "CO",
+ "appellant.postal_code": "80202",
+ "appellant.phone": "+1 303 555 0146",
+ "appeal.date": "10/30/2026"
+}

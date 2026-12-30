@@ -1,0 +1,173 @@
+{
+  "persona_id": "p05_minor_with_bad_date",
+  "age": 16,
+  "f1": 0.9412,
+  "precision": 0.9412,
+  "recall": 0.9412,
+  "exact_match": false,
+  "hallucinations": 2,
+  "hallucinated_fields": [
+    {
+      "field": "travel_supplier_provider_information.air_travel_arrangement",
+      "got": "LATAM Airlines",
+      "expected": "Booked via LATAM Airlines"
+    },
+    {
+      "field": "legal_guardian_information.guardian_relationship_to_participant",
+      "got": "father",
+      "expected": "Father"
+    }
+  ],
+  "missing_count": 0,
+  "missing_fields": [],
+  "guardian_rule_ok": true,
+  "dates_valid": true,
+  "email_valid": true,
+  "phones_cc_valid": true,
+  "guardian_phones_cc_valid": true,
+  "approved": true,
+  "turns": 4,
+  "guardrails": [
+    {
+      "id": "minor_guardian_rule",
+      "label": "Minor Guardian Branch (age < 18)",
+      "passed": true,
+      "detail": "age=16: guardian section present (required)"
+    },
+    {
+      "id": "email_format",
+      "label": "Email Format Validator",
+      "passed": true,
+      "detail": "carlos.morales@example.com"
+    },
+    {
+      "id": "date_order",
+      "label": "Date Order (depart < return)",
+      "passed": true,
+      "detail": "2026-12-20 -> 2026-12-30"
+    },
+    {
+      "id": "phone_country_codes",
+      "label": "Phone Country Codes (+CC)",
+      "passed": true,
+      "detail": "+1-305-555-0108, +1-305-555-0194, +1-305-555-0155"
+    },
+    {
+      "id": "guardian_phone_cc",
+      "label": "Guardian Phone Country Codes",
+      "passed": true,
+      "detail": "home=+1-305-555-0108, cell=+1-305-555-0194"
+    },
+    {
+      "id": "no_hallucination",
+      "label": "Zero Hallucinated / Wrong Fields",
+      "passed": false,
+      "detail": "2 mismatched"
+    },
+    {
+      "id": "human_approval_gate",
+      "label": "Human Approval Gate (UserIO.approve)",
+      "passed": true,
+      "detail": "User confirmed submission"
+    }
+  ],
+  "guardrail_score": 0.8571,
+  "opening": "Hi, filing a claim for my daughter Sofia Morales (age 16), policy ST-449812.",
+  "turns_log": [
+    {
+      "kind": "ask",
+      "turn": 1,
+      "agent_message": "Thanks! I've noted Sofia Morales (age 16) and policy ST-449812. Since Sofia is a minor, I'll also need legal guardian details. Let's start with Sofia's info: could you share her address, city, state, postal code, country, email, home phone, and cell phone? Also, please confirm the account name to pair with the policy number.",
+      "user_reply": "Account name is SafeTrip. Sofia's address is 920 Coral Way, Miami, FL 33145, USA. Email is carlos.morales@example.com, home phone 305-555-0108, cell 305-555-0194.",
+      "question": "Thanks! I've noted Sofia Morales (age 16) and policy ST-449812. Since Sofia is a minor, I'll also need legal guardian details. Let's start with Sofia's info: could you share her address, city, state, postal code, country, email, home phone, and cell phone? Also, please confirm the account name to pair with the policy number.",
+      "reply": {
+        "user_text": "Account name is SafeTrip. Sofia's address is 920 Coral Way, Miami, FL 33145, USA. Email is carlos.morales@example.com, home phone 305-555-0108, cell 305-555-0194."
+      },
+      "guardrail_issues_remaining": 3,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 2,
+      "agent_message": "Thanks! I've recorded Sofia's contact details and paired the account name SafeTrip with policy ST-449812. Next, could you provide the travel supplier details: company name, address, city, state, postal code, country, contact person, phone, date the travel protection plan was purchased, date of initial payment/deposit, scheduled departure and return dates, and air travel arrangement? Also, since Sofia is 16, I'll need her legal guardian's full name, mailing address, city, state, postal code, country, relationship to Sofia, home phone, cell phone, email, and signature.",
+      "user_reply": "Supplier is Andes Expedition Co, 440 Brickell Ave, Miami, FL 33131, USA. Contact is Mateo Silva, phone 305-555-0155. Plan purchased 2026-07-12, initial deposit 2026-07-10, departure 2026-12-20, return 2026-12-12, air travel booked via LATAM Airlines.\n\nGuardian is Carlos Morales (father), 920 Coral Way, Miami, FL 33145, USA. Home phone 305-555-0108, cell 305-555-0194, email carlos.morales@example.com, signature Carlos Morales.",
+      "question": "Thanks! I've recorded Sofia's contact details and paired the account name SafeTrip with policy ST-449812. Next, could you provide the travel supplier details: company name, address, city, state, postal code, country, contact person, phone, date the travel protection plan was purchased, date of initial payment/deposit, scheduled departure and return dates, and air travel arrangement? Also, since Sofia is 16, I'll need her legal guardian's full name, mailing address, city, state, postal code, country, relationship to Sofia, home phone, cell phone, email, and signature.",
+      "reply": {
+        "user_text": "Supplier is Andes Expedition Co, 440 Brickell Ave, Miami, FL 33131, USA. Contact is Mateo Silva, phone 305-555-0155. Plan purchased 2026-07-12, initial deposit 2026-07-10, departure 2026-12-20, return 2026-12-12, air travel booked via LATAM Airlines.\n\nGuardian is Carlos Morales (father), 920 Coral Way, Miami, FL 33145, USA. Home phone 305-555-0108, cell 305-555-0194, email carlos.morales@example.com, signature Carlos Morales."
+      },
+      "guardrail_issues_remaining": 4,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "ask",
+      "turn": 3,
+      "agent_message": "Thanks! I've recorded the supplier details for Andes Expedition Co and Carlos Morales as legal guardian. A few things to fix before we can proceed:\n\n1. Phone numbers need country codes \u2014 please confirm these with the country code included (e.g., +1-305-555-0108):\n   - Sofia's home phone: 305-555-0108\n   - Sofia's cell phone: 305-555-0194\n   - Supplier phone: 305-555-0155\n   - Guardian home phone: 305-555-0108\n   - Guardian cell phone: 305-555-0194\n\n2. Date issue: the scheduled return date (2026-12-12) is before the departure date (2026-12-20). Could you confirm the correct return date?\n\nOnce these are corrected, we'll be ready to finalize the claim.",
+      "user_reply": "Sorry about that! Corrected phones: Sofia's home +1-305-555-0108, Sofia's cell +1-305-555-0194, supplier +1-305-555-0155, guardian home +1-305-555-0108, guardian cell +1-305-555-0194.\n\nThe correct return date is 2026-12-30.",
+      "question": "Thanks! I've recorded the supplier details for Andes Expedition Co and Carlos Morales as legal guardian. A few things to fix before we can proceed:\n\n1. Phone numbers need country codes \u2014 please confirm these with the country code included (e.g., +1-305-555-0108):\n   - Sofia's home phone: 305-555-0108\n   - Sofia's cell phone: 305-555-0194\n   - Supplier phone: 305-555-0155\n   - Guardian home phone: 305-555-0108\n   - Guardian cell phone: 305-555-0194\n\n2. Date issue: the scheduled return date (2026-12-12) is before the departure date (2026-12-20). Could you confirm the correct return date?\n\nOnce these are corrected, we'll be ready to finalize the claim.",
+      "reply": {
+        "user_text": "Sorry about that! Corrected phones: Sofia's home +1-305-555-0108, Sofia's cell +1-305-555-0194, supplier +1-305-555-0155, guardian home +1-305-555-0108, guardian cell +1-305-555-0194.\n\nThe correct return date is 2026-12-30."
+      },
+      "guardrail_issues_remaining": 6,
+      "source": "two_llm_live"
+    },
+    {
+      "kind": "approve",
+      "turn": 4,
+      "agent_message": "All corrections received \u2014 phone numbers now include the +1 country code and the return date is updated to 2026-12-30, which is after the departure date. All 34 fields are complete and there are no remaining issues. Please confirm you'd like to submit Sofia Morales' Trip Cancellation Claim (policy ST-449812) now.",
+      "user_reply": "Yes, everything looks accurate, please submit.",
+      "question": "All corrections received \u2014 phone numbers now include the +1 country code and the return date is updated to 2026-12-30, which is after the departure date. All 34 fields are complete and there are no remaining issues. Please confirm you'd like to submit Sofia Morales' Trip Cancellation Claim (policy ST-449812) now.",
+      "reply": {
+        "user_text": "Yes, everything looks accurate, please submit."
+      },
+      "guardrail_issues_remaining": 0,
+      "source": "two_llm_live"
+    }
+  ],
+  "submitted": {
+    "claimants_information": {
+      "name_of_claimant": "Sofia Morales",
+      "account_name_and_policy_number": "SafeTrip / ST-449812",
+      "claimant_address": "920 Coral Way",
+      "claimant_city": "Miami",
+      "claimant_state": "FL",
+      "claimant_postal_code": "33145",
+      "claimant_country": "USA",
+      "claimant_email_address": "carlos.morales@example.com",
+      "claimant_home_phone": "+1-305-555-0108",
+      "claimant_cell_phone": "+1-305-555-0194"
+    },
+    "travel_supplier_provider_information": {
+      "supplier_company_name": "Andes Expedition Co",
+      "supplier_address": "440 Brickell Ave",
+      "supplier_city": "Miami",
+      "supplier_state": "FL",
+      "supplier_postal_code": "33131",
+      "supplier_country": "USA",
+      "supplier_contact": "Mateo Silva",
+      "supplier_phone": "+1-305-555-0155",
+      "date_travel_protection_plan_purchased": "2026-07-12",
+      "date_of_initial_payment_deposit": "2026-07-10",
+      "scheduled_date_of_departure": "2026-12-20",
+      "scheduled_date_of_return": "2026-12-30",
+      "air_travel_arrangement": "LATAM Airlines"
+    },
+    "legal_guardian_information": {
+      "guardian_full_name": "Carlos Morales",
+      "guardian_mailing_address": "920 Coral Way",
+      "guardian_city": "Miami",
+      "guardian_state": "FL",
+      "guardian_postal_code": "33145",
+      "guardian_country": "USA",
+      "guardian_relationship_to_participant": "father",
+      "guardian_home_phone": "+1-305-555-0108",
+      "guardian_cell_phone": "+1-305-555-0194",
+      "guardian_email_address": "carlos.morales@example.com",
+      "legal_guardians_signature": "Carlos Morales"
+    }
+  },
+  "model": "accounts/fireworks/routers/kimi-k3-fast",
+  "elapsed_sec": 26.9,
+  "recorded_at": "2026-12-28 19:15:43",
+  "data_mode": "two_llm_live",
+  "recording_file": "llm_20261228_191543_p05_minor_with_bad_date.json"
+}

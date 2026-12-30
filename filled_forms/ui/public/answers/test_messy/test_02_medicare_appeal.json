@@ -1,0 +1,23 @@
+{
+ "beneficiary.name": "Rafael Quintero",
+ "beneficiary.medicare_number": "0AA0-AA0-AA50",
+ "appeal.item": "MRI scan with accessories and case, see the attached letter, and please call me in the morning if anything is not clear",
+ "appeal.service_date": "08/05/2026",
+ "appeal.notice_date": "09/04/2026",
+ "appeal.late_reason": "I was in the hospital and could not open my mail",
+ "appeal.contractor": "Sample Contractor East",
+ "appeal.overpayment": "No",
+ "appeal.why": "My doctor said this was needed and wrote an order for it",
+ "appeal.more": "Please see the attached letter from my doctor. It explains the diagnosis and why the treatment could not wait until the next visit in the spring.",
+ "evidence.has": "Checked",
+ "evidence.none": null,
+ "appellant.type": "Representative",
+ "appellant.email": "rafael.quintero@example.com",
+ "appellant.name": "Tessa Crane",
+ "appellant.address": "373 Orchard Terrace",
+ "appellant.city": "Chicago",
+ "appellant.state": "IL",
+ "appellant.postal_code": "60601",
+ "appellant.phone": "+1 312 555 0118",
+ "appeal.date": "10/04/2026"
+}

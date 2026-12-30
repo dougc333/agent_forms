@@ -1,0 +1,22 @@
+{
+ "dev": {
+  "forms_with_mistakes": 124,
+  "sent_back": 124,
+  "mix_ups": 161,
+  "found": 161,
+  "good_forms": 300,
+  "false_alarms": 0,
+  "missed": [],
+  "false": []
+ },
+ "test": {
+  "forms_with_mistakes": 75,
+  "sent_back": 75,
+  "mix_ups": 103,
+  "found": 103,
+  "good_forms": 150,
+  "false_alarms": 0,
+  "missed": [],
+  "false": []
+ }
+}

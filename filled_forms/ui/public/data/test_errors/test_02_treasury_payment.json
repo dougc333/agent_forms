@@ -1,0 +1,281 @@
+{
+ "id": "test_02_treasury_payment",
+ "form": "treasury_payment",
+ "style": "errors",
+ "font": "helvetica",
+ "person": {
+  "id": "test_02",
+  "split": "test",
+  "name": "Rafael Quintero",
+  "age": 39,
+  "country": "USA",
+  "tags": [
+   "not_medical",
+   "reimbursed"
+  ]
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [
+  [
+   "person.phone",
+   "person.date"
+  ]
+ ],
+ "fields": {
+  "agency.name": {
+   "value": "Centers for Medicare & Medicaid Services",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    41.3,
+    80.3,
+    570.6,
+    97.3
+   ]
+  },
+  "request.type": {
+   "value": "START",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    442.6,
+    267.5,
+    453.0,
+    277.6
+   ]
+  },
+  "person.name": {
+   "value": "Rafael Quintero",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    35.0,
+    320.7,
+    576.0,
+    333.8
+   ]
+  },
+  "person.address": {
+   "value": "373 Orchard Terrace",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    35.3,
+    342.3,
+    575.2,
+    355.7
+   ]
+  },
+  "person.city_state": {
+   "value": "Chicago, IL",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    36.0,
+    365.2,
+    398.8,
+    379.9
+   ]
+  },
+  "person.postal_code": {
+   "value": "60601",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    401.7,
+    365.2,
+    577.0,
+    379.9
+   ]
+  },
+  "person.area_code": {
+   "value": "503",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    36.0,
+    389.0,
+    251.0,
+    402.1
+   ]
+  },
+  "person.phone": {
+   "value": "06/03/2026",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    252.5,
+    389.0,
+    575.4,
+    402.1
+   ]
+  },
+  "person.agency_account": {
+   "value": "0AA0-AA0-AA32",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    35.4,
+    411.4,
+    398.6,
+    427.2
+   ]
+  },
+  "person.payment_type": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    400.2,
+    411.5,
+    575.3,
+    427.2
+   ]
+  },
+  "person.date": {
+   "value": "555-0120",
+   "kind": "date",
+   "page": 3,
+   "box": [
+    420.9,
+    478.4,
+    575.2,
+    495.5
+   ]
+  },
+  "bank.name": {
+   "value": "Example Credit Union",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    36.0,
+    533.1,
+    576.2,
+    548.4
+   ]
+  },
+  "bank.address": {
+   "value": "850 Quarry Hill Rd",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    34.5,
+    559.2,
+    574.8,
+    574.3
+   ]
+  },
+  "bank.city_state": {
+   "value": "Portland, OR",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    36.2,
+    584.4,
+    400.1,
+    597.4
+   ]
+  },
+  "bank.postal_code": {
+   "value": "97205",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    400.8,
+    583.3,
+    575.5,
+    596.8
+   ]
+  },
+  "bank.routing_number": {
+   "value": "000000039",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    332.0,
+    597.4,
+    575.4,
+    619.7
+   ],
+   "one_box_per_letter": true
+  },
+  "bank.account_title": {
+   "value": "Rafael Quintero",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    35.6,
+    632.0,
+    575.9,
+    649.1
+   ]
+  },
+  "bank.account_number": {
+   "value": "000000443",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    35.3,
+    660.4,
+    327.8,
+    674.5
+   ]
+  },
+  "bank.checking": {
+   "value": null,
+   "kind": "check",
+   "page": 3,
+   "box": [
+    353.2,
+    651.1,
+    363.6,
+    661.5
+   ]
+  },
+  "bank.savings": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 3,
+   "box": [
+    353.2,
+    662.8,
+    363.6,
+    673.3
+   ]
+  },
+  "representative.title": {
+   "value": "Branch manager",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    36.5,
+    690.0,
+    151.4,
+    718.8
+   ]
+  },
+  "representative.phone": {
+   "value": "+1 503 555 0167",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    288.6,
+    690.0,
+    458.3,
+    718.8
+   ]
+  },
+  "representative.date": {
+   "value": "06/11/2026",
+   "kind": "date",
+   "page": 3,
+   "box": [
+    460.7,
+    690.0,
+    575.0,
+    718.8
+   ],
+   "iso": "2026-06-11"
+  }
+ }
+}

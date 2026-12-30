@@ -1,0 +1,1116 @@
+{
+ "id": "test_01_travel_medical",
+ "form": "travel_medical",
+ "style": "errors",
+ "font": "helvetica",
+ "person": {
+  "id": "test_01",
+  "split": "test",
+  "name": "Naomi Bellweather",
+  "age": 45,
+  "country": "USA",
+  "tags": []
+ },
+ "left_empty_on_purpose": [],
+ "mixed_up": [
+  [
+   "claimant.city",
+   "claimant.home_phone"
+  ]
+ ],
+ "fields": {
+  "claimant.account_and_policy": {
+   "value": "SafeTrip / ST-452396",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.6,
+    252.7,
+    572.4,
+    265.5
+   ]
+  },
+  "claimant.name": {
+   "value": "Naomi Bellweather",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.6,
+    281.5,
+    572.4,
+    294.3
+   ]
+  },
+  "claimant.address": {
+   "value": "574 St. Brigid's Close",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.6,
+    310.3,
+    274.3,
+    323.1
+   ]
+  },
+  "claimant.city": {
+   "value": "+1 716 555 0199",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    283.7,
+    310.3,
+    388.1,
+    323.1
+   ]
+  },
+  "claimant.state": {
+   "value": "NY",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    396.2,
+    310.3,
+    439.9,
+    323.1
+   ]
+  },
+  "claimant.postal_code": {
+   "value": "14202",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    448.1,
+    310.3,
+    497.2,
+    323.1
+   ]
+  },
+  "claimant.country": {
+   "value": "USA",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    509.8,
+    310.3,
+    572.4,
+    323.1
+   ]
+  },
+  "claimant.email": {
+   "value": "naomi.bellweather@example.com",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    39.6,
+    339.1,
+    235.4,
+    351.9
+   ]
+  },
+  "claimant.home_phone": {
+   "value": "Buffalo",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    244.1,
+    339.1,
+    410.4,
+    351.9
+   ]
+  },
+  "claimant.cell_phone": {
+   "value": "+1 716 555 0190",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    418.1,
+    339.1,
+    572.4,
+    351.9
+   ]
+  },
+  "guardian.name": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.8,
+    389.6,
+    569.5,
+    402.4
+   ]
+  },
+  "guardian.mailing_address": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.8,
+    419.8,
+    569.5,
+    432.5
+   ]
+  },
+  "guardian.relationship": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.8,
+    447.9,
+    569.5,
+    460.7
+   ]
+  },
+  "guardian.home_phone": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.8,
+    476.1,
+    237.6,
+    488.8
+   ]
+  },
+  "guardian.cell_phone": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    248.5,
+    476.1,
+    569.5,
+    488.8
+   ]
+  },
+  "guardian.email": {
+   "value": null,
+   "kind": "text",
+   "page": 1,
+   "box": [
+    41.8,
+    506.2,
+    569.5,
+    519.0
+   ]
+  },
+  "trip.operator": {
+   "value": "Wren & Co Holidays",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    312.8,
+    584.0,
+    572.4,
+    601.9
+   ]
+  },
+  "trip.departure": {
+   "value": "October 26, 2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    163.4,
+    608.5,
+    277.2,
+    626.5
+   ],
+   "iso": "2026-10-26"
+  },
+  "trip.return": {
+   "value": "November 03, 2026",
+   "kind": "date",
+   "page": 1,
+   "box": [
+    398.2,
+    608.5,
+    572.4,
+    626.5
+   ],
+   "iso": "2026-11-03"
+  },
+  "trip.origin": {
+   "value": "Buffalo",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    91.3,
+    632.2,
+    277.2,
+    650.1
+   ]
+  },
+  "trip.destination": {
+   "value": "Athens",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    340.2,
+    632.2,
+    572.4,
+    650.1
+   ]
+  },
+  "trip.outbound_flight": {
+   "value": "SK 696",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    100.8,
+    655.8,
+    277.2,
+    673.8
+   ]
+  },
+  "trip.return_flight": {
+   "value": "SK 322",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    353.4,
+    655.8,
+    572.4,
+    673.8
+   ]
+  },
+  "trip.outbound_carrier": {
+   "value": "Skylark Air",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    84.2,
+    679.5,
+    277.2,
+    697.4
+   ]
+  },
+  "trip.return_carrier": {
+   "value": "Skylark Air",
+   "kind": "text",
+   "page": 1,
+   "box": [
+    333.1,
+    679.5,
+    572.4,
+    697.4
+   ]
+  },
+  "other_insurance.has": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    243.0,
+    72.7,
+    249.8,
+    79.9
+   ]
+  },
+  "other_insurance.company_and_address": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.3,
+    107.3,
+    571.0,
+    137.5
+   ]
+  },
+  "other_insurance.type": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.3,
+    154.8,
+    185.0,
+    166.1
+   ]
+  },
+  "other_insurance.policy_number": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    195.8,
+    154.8,
+    312.8,
+    166.1
+   ]
+  },
+  "other_insurance.contact": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    323.5,
+    154.8,
+    426.2,
+    166.1
+   ]
+  },
+  "other_insurance.phone": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    434.9,
+    154.8,
+    571.0,
+    166.1
+   ]
+  },
+  "sickness.began": {
+   "value": "October 30, 2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    165.5,
+    195.7,
+    279.4,
+    211.7
+   ],
+   "iso": "2026-10-30"
+  },
+  "sickness.first_treatment": {
+   "value": "October 30, 2026",
+   "kind": "date",
+   "page": 2,
+   "box": [
+    387.4,
+    195.7,
+    571.0,
+    211.7
+   ],
+   "iso": "2026-10-30"
+  },
+  "sickness.nature": {
+   "value": "Loss of vision on one side and vomiting",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.7,
+    229.5,
+    571.0,
+    249.8
+   ]
+  },
+  "sickness.previous_treatment_dates": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    448.6,
+    256.5,
+    571.0,
+    277.9
+   ]
+  },
+  "sickness.treating_physicians": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.3,
+    295.2,
+    571.0,
+    308.7
+   ]
+  },
+  "sickness.treated_previously": {
+   "value": "No",
+   "kind": "choice",
+   "page": 2,
+   "box": [
+    316.1,
+    256.5,
+    322.6,
+    263.2
+   ]
+  },
+  "doctor_1.name": {
+   "value": "Dr. Malcolm Reyes",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.3,
+    324.0,
+    374.9,
+    337.5
+   ]
+  },
+  "doctor_1.phone": {
+   "value": "+1 716 555 0136",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    383.0,
+    324.0,
+    571.0,
+    337.5
+   ]
+  },
+  "doctor_1.address": {
+   "value": "56 Kestrel Way, Athens",
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.3,
+    352.8,
+    571.0,
+    366.3
+   ]
+  },
+  "doctor_2.name": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.3,
+    381.5,
+    374.9,
+    395.0
+   ]
+  },
+  "doctor_2.phone": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    383.0,
+    382.5,
+    571.0,
+    396.0
+   ]
+  },
+  "doctor_2.address": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    40.3,
+    410.3,
+    571.0,
+    423.8
+   ]
+  },
+  "documents.itemized_bills": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    592.9,
+    46.4,
+    599.8
+   ]
+  },
+  "documents.primary_insurer_eob": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    619.2,
+    46.4,
+    626.0
+   ]
+  },
+  "documents.trip_payment_proof": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    645.5,
+    46.4,
+    652.3
+   ]
+  },
+  "documents.airline_ticket": {
+   "value": "Checked",
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    671.8,
+    46.4,
+    678.6
+   ]
+  },
+  "documents.medical_payment_proof": {
+   "value": null,
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    686.2,
+    46.4,
+    693.0
+   ]
+  },
+  "documents.passport_pages": {
+   "value": null,
+   "kind": "check",
+   "page": 2,
+   "box": [
+    40.0,
+    700.6,
+    46.4,
+    707.4
+   ]
+  },
+  "documents.other": {
+   "value": null,
+   "kind": "text",
+   "page": 2,
+   "box": [
+    144.0,
+    730.1,
+    568.1,
+    745.2
+   ]
+  },
+  "claim.1.item": {
+   "value": "Ankle brace",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    106.4,
+    202.3,
+    124.1
+   ]
+  },
+  "claim.1.value": {
+   "value": "1,503.99",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    106.4,
+    331.8,
+    124.1
+   ]
+  },
+  "claim.1.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    106.4,
+    514.8,
+    124.1
+   ]
+  },
+  "claim.1.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    106.4,
+    571.6,
+    124.1
+   ]
+  },
+  "claim.1.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    371.1,
+    111.3,
+    377.7,
+    118.3
+   ]
+  },
+  "claim.2.item": {
+   "value": "Taxi to hospital",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    128.8,
+    202.3,
+    146.4
+   ]
+  },
+  "claim.2.value": {
+   "value": "1,037.00",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    128.8,
+    331.8,
+    146.4
+   ]
+  },
+  "claim.2.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    128.8,
+    514.8,
+    146.4
+   ]
+  },
+  "claim.2.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    128.8,
+    571.6,
+    146.4
+   ]
+  },
+  "claim.2.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    371.1,
+    133.6,
+    377.7,
+    140.6
+   ]
+  },
+  "claim.3.item": {
+   "value": "Urgent care visit",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    152.1,
+    202.3,
+    169.7
+   ]
+  },
+  "claim.3.value": {
+   "value": "2,394.99",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    152.1,
+    331.8,
+    169.7
+   ]
+  },
+  "claim.3.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    152.1,
+    514.8,
+    169.7
+   ]
+  },
+  "claim.3.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    152.1,
+    571.6,
+    169.7
+   ]
+  },
+  "claim.3.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    371.1,
+    157.0,
+    377.7,
+    163.9
+   ]
+  },
+  "claim.4.item": {
+   "value": "Pain medicine",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    175.4,
+    202.3,
+    193.0
+   ]
+  },
+  "claim.4.value": {
+   "value": "405.00",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    175.4,
+    331.8,
+    193.0
+   ]
+  },
+  "claim.4.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    175.4,
+    514.8,
+    193.0
+   ]
+  },
+  "claim.4.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    175.4,
+    571.6,
+    193.0
+   ]
+  },
+  "claim.4.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    371.1,
+    180.3,
+    377.7,
+    187.2
+   ]
+  },
+  "claim.5.item": {
+   "value": "CT scan",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    197.7,
+    202.3,
+    215.4
+   ]
+  },
+  "claim.5.value": {
+   "value": "1,539.00",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    197.7,
+    331.8,
+    215.4
+   ]
+  },
+  "claim.5.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    197.7,
+    514.8,
+    215.4
+   ]
+  },
+  "claim.5.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    197.7,
+    571.6,
+    215.4
+   ]
+  },
+  "claim.5.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    371.1,
+    202.6,
+    377.7,
+    209.5
+   ]
+  },
+  "claim.6.item": {
+   "value": "Specialist consultation",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    221.0,
+    202.3,
+    238.7
+   ]
+  },
+  "claim.6.value": {
+   "value": "1,748.00",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    221.0,
+    331.8,
+    238.7
+   ]
+  },
+  "claim.6.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    221.0,
+    514.8,
+    238.7
+   ]
+  },
+  "claim.6.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    221.0,
+    571.6,
+    238.7
+   ]
+  },
+  "claim.6.reimbursed": {
+   "value": "No",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    371.1,
+    225.9,
+    377.7,
+    232.9
+   ]
+  },
+  "claim.7.item": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    244.4,
+    202.3,
+    262.0
+   ]
+  },
+  "claim.7.value": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    244.4,
+    331.8,
+    262.0
+   ]
+  },
+  "claim.7.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    244.4,
+    514.8,
+    262.0
+   ]
+  },
+  "claim.7.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    244.4,
+    571.6,
+    262.0
+   ]
+  },
+  "claim.7.reimbursed": {
+   "value": null,
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    341.8,
+    249.2,
+    377.7,
+    256.2
+   ]
+  },
+  "claim.8.item": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    266.7,
+    202.3,
+    284.3
+   ]
+  },
+  "claim.8.value": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    266.7,
+    331.8,
+    284.3
+   ]
+  },
+  "claim.8.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    266.7,
+    514.8,
+    284.3
+   ]
+  },
+  "claim.8.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    266.7,
+    571.6,
+    284.3
+   ]
+  },
+  "claim.8.reimbursed": {
+   "value": null,
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    341.8,
+    271.6,
+    377.7,
+    278.5
+   ]
+  },
+  "claim.9.item": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    38.4,
+    289.0,
+    202.3,
+    306.6
+   ]
+  },
+  "claim.9.value": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    289.0,
+    331.8,
+    306.6
+   ]
+  },
+  "claim.9.from_whom": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    423.5,
+    289.0,
+    514.8,
+    306.6
+   ]
+  },
+  "claim.9.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    289.0,
+    571.6,
+    306.6
+   ]
+  },
+  "claim.9.reimbursed": {
+   "value": null,
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    341.8,
+    293.9,
+    377.7,
+    300.8
+   ]
+  },
+  "claim_total.value": {
+   "value": "8,627.98",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    229.7,
+    313.3,
+    331.8,
+    331.0
+   ]
+  },
+  "claim_total.how_much": {
+   "value": null,
+   "kind": "text",
+   "page": 3,
+   "box": [
+    532.1,
+    313.3,
+    571.6,
+    331.0
+   ]
+  },
+  "consent.accept": {
+   "value": "Yes",
+   "kind": "choice",
+   "page": 3,
+   "box": [
+    78.8,
+    654.8,
+    86.4,
+    662.7
+   ]
+  },
+  "consent.email": {
+   "value": "naomi.bellweather@example.com",
+   "kind": "text",
+   "page": 3,
+   "box": [
+    104.4,
+    700.2,
+    563.8,
+    711.7
+   ]
+  }
+ }
+}
